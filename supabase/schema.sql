@@ -36,3 +36,10 @@ alter table channel_plans enable row level security;
 alter table chapters enable row level security;
 alter table recommendations enable row level security;
 alter table engagers enable row level security;
+
+-- Newer Supabase projects don't auto-grant table access to API roles. Grant the server-side service role only.
+grant usage on schema public to service_role;
+grant all on all tables in schema public to service_role;
+grant all on all sequences in schema public to service_role;
+alter default privileges in schema public grant all on tables to service_role;
+alter default privileges in schema public grant all on sequences to service_role;
