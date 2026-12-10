@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Storyline by SBL.so · How it works</title>
+<style>
+  :root{
+    --blue:#3657D5; --blue-d:#2A45B0; --pale:#EEF2FF; --ink:#1E293B; --body:#334155; --muted:#6B7280;
+    --page:#F6F8FB; --card:#fff; --soft:#F9FAFB; --line:#E5E7EB; --line2:#D1D5DB;
+    --ok-bg:#D2F3D6; --ok:#1F5A1A; --warn-bg:#FEF3C7; --warn:#78350F; --gray-bg:#E5E7EB; --gray:#374151;
+    --reddit-bg:#FFE4D6; --reddit:#7C2D12; --dark:#1E293B;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--page);color:var(--body);font:15px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1120px;margin:0 auto;padding:40px 24px 64px}
+  h1,h2,h3{color:var(--ink);margin:0;letter-spacing:-.01em}
+  h2{font-size:26px;line-height:1.2}
+  h3{font-size:16.5px}
+  p{margin:0}
+  a{color:var(--blue)}
+  .label{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:var(--muted)}
+  .pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:3px 11px;font-size:12.5px;font-weight:600;white-space:nowrap}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 1px 2px rgba(15,23,42,.04),0 4px 16px rgba(15,23,42,.04)}
+  section{margin-top:56px}
+  .sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:18px}
+  .num{flex:none;width:30px;height:30px;border-radius:9px;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px;transform:translateY(-3px)}
+  .sub{color:var(--muted);margin-top:4px;font-size:14.5px}
+  .grid{display:grid;gap:14px}
+  .g2{grid-template-columns:repeat(2,1fr)} .g3{grid-template-columns:repeat(3,1fr)} .g4{grid-template-columns:repeat(4,1fr)}
+  @media (max-width:860px){.g3,.g4{grid-template-columns:1fr 1fr}}
+  @media (max-width:560px){.g2,.g3,.g4{grid-template-columns:1fr} .wrap{padding:28px 16px 48px}}
+
+  /* Hero */
+  .hero{background:linear-gradient(135deg,#1E293B 0%,#25356F 60%,#3657D5 120%);color:#E2E8F0;border-radius:20px;padding:40px 40px 34px;position:relative;overflow:hidden}
+  .hero h1{color:#fff;font-size:44px;line-height:1.08;margin-top:14px}
+  .hero h1 span{color:#A5B4FC}
+  .hero .lede{font-size:17px;max-width:720px;margin-top:14px;color:#CBD5E1}
+  .brand{display:flex;align-items:center;gap:12px}
+  .logo{width:40px;height:40px;border-radius:11px;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:800;font-size:19px;box-shadow:0 0 0 2px rgba(255,255,255,.15)}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:28px}
+  .stat{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:14px 16px}
+  .stat b{display:block;color:#fff;font-size:26px;line-height:1.1}
+  .stat span{font-size:13px;color:#CBD5E1}
+  .links{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+  .btn{display:inline-flex;align-items:center;gap:8px;border-radius:9px;padding:10px 16px;font-weight:600;font-size:14px;text-decoration:none}
+  .btn-w{background:#fff;color:var(--ink)} .btn-o{border:1px solid rgba(255,255,255,.35);color:#fff}
+  @media (max-width:860px){.stats{grid-template-columns:1fr 1fr} .hero h1{font-size:34px} .hero{padding:28px 22px}}
+
+  /* Problem */
+  .prob{padding:18px}
+  .prob .ico{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;font-size:17px;margin-bottom:10px}
+
+  /* Equation */
+  .eq{padding:22px;display:flex;flex-wrap:wrap;align-items:stretch;gap:10px}
+  .term{flex:1 1 150px;border-radius:12px;padding:14px;text-align:center;border:1px solid var(--line);background:var(--soft)}
+  .term b{display:block;color:var(--ink);font-size:18px}
+  .term small{display:block;margin-top:6px;font-size:12.5px;color:var(--muted)}
+  .term.lead{background:var(--blue);border-color:var(--blue)} .term.lead b{color:#fff} .term.lead small{color:#C7D2FE}
+  .op{display:grid;place-items:center;font-size:22px;font-weight:700;color:var(--line2)}
+
+  /* Flow */
+  .step{padding:18px;position:relative}
+  .step .n{font-size:12px;font-weight:700;color:var(--blue)}
+  .step ul{margin:10px 0 0;padding-left:18px;font-size:14px}
+  .step li{margin:3px 0}
+  .tag{font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:6px}
+  .t-h{background:var(--ok-bg);color:var(--ok)} .t-ai{background:var(--pale);color:var(--blue)} .t-c{background:var(--gray-bg);color:var(--gray)}
+
+  /* Engines */
+  .eng{padding:20px;display:flex;flex-direction:column}
+  .eng .what{font-size:14px;margin-top:8px}
+  .eng .ex{margin-top:14px;border-radius:10px;background:var(--soft);border:1px solid var(--line);padding:12px;font-size:13.5px}
+  .bars{margin-top:12px;display:grid;gap:7px}
+  .bar{display:grid;grid-template-columns:96px 1fr 92px;gap:8px;align-items:center;font-size:12.5px}
+  .bar .tr{height:9px;border-radius:5px;background:var(--line)} .bar .fill{height:100%;border-radius:5px;background:var(--blue)}
+  .fit{font-size:11px;font-weight:700;border-radius:999px;padding:1px 7px;text-align:center}
+  .f-s{background:var(--ok-bg);color:var(--ok)} .f-w{background:var(--pale);color:var(--blue)} .f-l{background:var(--gray-bg);color:var(--gray)}
+  .hooks{display:grid;gap:6px;margin-top:10px}
+  .hk{border:1px solid var(--line);border-radius:8px;padding:7px 9px;font-size:12.5px;background:#fff}
+  .hk.rec{border-color:var(--blue);background:var(--pale)}
+  .hk.no{opacity:.6;text-decoration:line-through}
+  .cards3{display:grid;gap:6px;margin-top:10px}
+  .mv{border-radius:8px;padding:7px 9px;font-size:12.5px;background:#fff;border:1px solid var(--line)}
+  .mv b{font-size:11px;text-transform:uppercase;letter-spacing:.06em;margin-right:6px}
+
+  /* Arc */
+  .arc{padding:18px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .arc .pill{background:var(--pale);color:var(--blue)}
+  .arc .arrow{color:var(--line2)}
+
+  /* Trust */
+  .tr-item{padding:16px;display:flex;gap:12px}
+  .tr-item .ck{flex:none;width:26px;height:26px;border-radius:50%;background:var(--ok-bg);color:var(--ok);display:grid;place-items:center;font-weight:800;font-size:13px}
+
+  /* APIs */
+  .api{padding:16px}
+  .api .row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+  .api h3{font-size:15.5px}
+  .api p{font-size:13.5px;margin-top:6px}
+  .api .why{font-size:12.5px;color:var(--muted);margin-top:6px}
+  .ai2{margin-top:14px;padding:16px 18px;border-radius:14px;background:var(--dark);color:#E2E8F0;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+  .ai2 b{color:#fff}
+
+  /* Evals */
+  .ev{padding:20px}
+  .evlist{display:grid;grid-template-columns:repeat(2,1fr);gap:8px 22px;margin-top:14px}
+  @media (max-width:640px){.evlist{grid-template-columns:1fr}}
+  .evi{display:flex;gap:10px;font-size:14px}
+  .evi .ck{flex:none;color:var(--ok);font-weight:800}
+  .evi code{font-size:11.5px;color:var(--muted);background:var(--soft);border:1px solid var(--line);border-radius:5px;padding:0 5px;margin-left:4px}
+  .caught{margin-top:16px;border-radius:10px;background:var(--warn-bg);color:var(--warn);padding:12px 14px;font-size:13.5px}
+
+  /* Close */
+  .close{margin-top:56px;border-radius:20px;background:var(--pale);border:1px solid #C7D2FE;padding:30px}
+  .flowline{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px}
+  .flowline .pill{background:#fff;border:1px solid #C7D2FE;color:var(--ink)}
+  footer{margin-top:28px;font-size:12.5px;color:var(--muted);text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="brand"><div class="logo">S</div><div><b style="color:#fff">Storyline</b> <span style="color:#A5B4FC">by SBL.so</span><div style="font-size:12px;color:#94A3B8">Quest 04 · MESA GTM Buildathon · built and live</div></div></div>
+    <h1>One piece of content. <span>Weeks of stories.</span></h1>
+    <p class="lede">Add one report, post or talk. Storyline turns it into a three-week story told on every channel, picks the best opening line and call to action for each one, checks every fact, and tells you what to do next when results come in.</p>
+    <div class="stats">
+      <div class="stat"><b>7</b><span>channels, every one used</span></div>
+      <div class="stat"><b>14</b><span>posts from one source</span></div>
+      <div class="stat"><b>~28 s</b><span>to build a full plan live</span></div>
+      <div class="stat"><b>34</b><span>automated tests passing</span></div>
+    </div>
+    <div class="links">
+      <a class="btn btn-w" href="https://storyline-sbl.vercel.app">Open the live app →</a>
+      <a class="btn btn-o" href="https://storyline-sbl.vercel.app/new?tour=1">▶ Take the 3-minute tour</a>
+    </div>
+  </header>
+
+  <!-- 1 PROBLEM -->
+  <section>
+    <div class="sec-head"><div class="num">1</div><div><h2>The problem</h2><p class="sub">Good content dies fast. Not because it's bad, but because of how it's shared.</p></div></div>
+    <div class="grid g3">
+      <div class="card prob"><div class="ico" style="background:var(--warn-bg)">⏳</div><h3>Posted once, then gone</h3><p style="font-size:14px;margin-top:6px">A founder writes something good, posts it on one channel, and it's forgotten in three days.</p></div>
+      <div class="card prob"><div class="ico" style="background:var(--reddit-bg)">📋</div><h3>Same text everywhere</h3><p style="font-size:14px;margin-top:6px">LinkedIn, Reddit and email need different openings and asks. Copy-paste fits none of them.</p></div>
+      <div class="card prob"><div class="ico" style="background:var(--pale)">❓</div><h3>No next step</h3><p style="font-size:14px;margin-top:6px">Nobody says what worked or what to post next, and engaged readers never reach SBL's outbound.</p></div>
+    </div>
+  </section>
+
+  <!-- 2 IDEA -->
+  <section>
+    <div class="sec-head"><div class="num">2</div><div><h2>The idea, in one line</h2><p class="sub">Writing more content only adds ideas. Sharing it well moves all four parts of the equation.</p></div></div>
+    <div class="card eq">
+      <div class="term lead"><b>Leads</b><small>what we want</small></div>
+      <div class="op">=</div>
+      <div class="term"><b>Ideas</b><small>Steer turns winners into new chapters</small></div>
+      <div class="op">×</div>
+      <div class="term"><b>Channels</b><small>Spread uses all 7</small></div>
+      <div class="op">×</div>
+      <div class="term"><b>Audience fit</b><small>Sharpen writes for each channel</small></div>
+      <div class="op">×</div>
+      <div class="term"><b>Action rate</b><small>Sharpen + Steer pick and fix the ask</small></div>
+    </div>
+    <div class="grid g3" style="margin-top:14px">
+      <div class="card" style="padding:16px"><span class="pill" style="background:var(--ok-bg);color:var(--ok)">Spread</span><p style="margin-top:8px;font-size:14px"><b style="color:var(--ink)">Use every channel.</b> Mentor ask #1.</p></div>
+      <div class="card" style="padding:16px"><span class="pill" style="background:var(--pale);color:var(--blue)">Sharpen</span><p style="margin-top:8px;font-size:14px"><b style="color:var(--ink)">Best hook and ask per channel, chosen by score.</b> Mentor ask #2.</p></div>
+      <div class="card" style="padding:16px"><span class="pill" style="background:var(--warn-bg);color:var(--warn)">Steer</span><p style="margin-top:8px;font-size:14px"><b style="color:var(--ink)">Say what to do next after posting.</b> Mentor ask #3.</p></div>
+    </div>
+  </section>
+
+  <!-- 3 FLOW -->
+  <section>
+    <div class="sec-head"><div class="num">3</div><div><h2>How it works: four screens</h2><p class="sub">A pipeline you can follow, not a black-box agent. You approve; the app does the heavy lifting.</p></div></div>
+    <div class="grid g4">
+      <div class="card step"><div class="n">STEP 1 · <span class="tag t-h">You</span></div><h3 style="margin-top:6px">Add content</h3>
+        <ul><li>Paste text, PDF, Word file</li><li>Blog link, YouTube, voice note</li><li>Pick goal, audience, brand, AI model</li></ul></div>
+      <div class="card step"><div class="n">STEP 2 · <span class="tag t-ai">AI</span> + <span class="tag t-c">Code</span></div><h3 style="margin-top:6px">Story plan</h3>
+        <ul><li>5 angles and quoted facts</li><li>All 7 channels ranked</li><li>14 chapters, 3 hooks each, scored and checked</li></ul></div>
+      <div class="card step"><div class="n">STEP 3 · <span class="tag t-h">You</span></div><h3 style="margin-top:6px">Approve and schedule</h3>
+        <ul><li>Nothing posts without you</li><li>Tracking link per post</li><li>Calendar skips weekends and holidays</li></ul></div>
+      <div class="card step"><div class="n">STEP 4 · <span class="tag t-c">Code</span></div><h3 style="margin-top:6px">Results and next move</h3>
+        <ul><li>Reach, clicks, leads per chapter</li><li>3 next-move cards with reasons</li><li>Warm leads to SBL, top card to Slack</li></ul></div>
+    </div>
+    <div class="card arc" style="margin-top:14px">
+      <span class="label" style="margin-right:6px">The story arc</span>
+      <span class="pill">Hook</span><span class="arrow">→</span><span class="pill">Reveal</span><span class="arrow">→</span><span class="pill">Twist</span><span class="arrow">→</span><span class="pill">Test</span><span class="arrow">→</span><span class="pill">Your turn</span><span class="arrow">→</span><span class="pill">Payoff</span>
+      <span style="font-size:13px;color:var(--muted);margin-left:auto">3 weeks · every chapter teases the next</span>
+    </div>
+  </section>
+
+  <!-- 4 ENGINES -->
+  <section>
+    <div class="sec-head"><div class="num">4</div><div><h2>Spread, Sharpen, Steer, shown on the sample</h2><p class="sub">Real output from the demo: a digest of three public cold-email reports, every number cited.</p></div></div>
+    <div class="grid g3">
+      <div class="card eng">
+        <span class="pill" style="background:var(--ok-bg);color:var(--ok);align-self:flex-start">Spread</span>
+        <h3 style="margin-top:10px">Every channel gets a chapter</h3>
+        <p class="what">A score ranks channels for <i>this</i> content and goal. It decides how many chapters and in what order, never whether a channel is used. Shown in words, not fake percentages.</p>
+        <div class="bars">
+          <div class="bar"><span>LinkedIn</span><div class="tr"><div class="fill" style="width:96%"></div></div><span class="fit f-s">Strong · 3</span></div>
+          <div class="bar"><span>Newsletter</span><div class="tr"><div class="fill" style="width:96%"></div></div><span class="fit f-s">Strong · 3</span></div>
+          <div class="bar"><span>X</span><div class="tr"><div class="fill" style="width:77%"></div></div><span class="fit f-w">Testing · 2</span></div>
+          <div class="bar"><span>Short video</span><div class="tr"><div class="fill" style="width:69%"></div></div><span class="fit f-w">Testing · 2</span></div>
+          <div class="bar"><span>Slack groups</span><div class="tr"><div class="fill" style="width:67%"></div></div><span class="fit f-w">Testing · 2</span></div>
+          <div class="bar"><span>Reddit</span><div class="tr"><div class="fill" style="width:59%"></div></div><span class="fit f-l">Light · 1</span></div>
+          <div class="bar"><span>Instagram</span><div class="tr"><div class="fill" style="width:51%"></div></div><span class="fit f-l">Light · 1</span></div>
+        </div>
+        <p style="font-size:12.5px;color:var(--muted);margin-top:10px">Light-touch channels get a tip, e.g. "Add a chart to make this visual."</p>
+      </div>
+
+      <div class="card eng">
+        <span class="pill" style="background:var(--pale);color:var(--blue);align-self:flex-start">Sharpen</span>
+        <h3 style="margin-top:10px">The best hook and ask, by score</h3>
+        <p class="what">AI writes three hooks per chapter. Code scores each one with that channel's own weights (X cares most about the opener; Reddit cares about proof and rules).</p>
+        <div class="hooks">
+          <div class="hk rec"><b>Recommended · Data</b><br>"58% of all cold email replies come from step one."</div>
+          <div class="hk"><b>Variant B · Contrarian</b><br>Kept to re-test if engagement is low.</div>
+          <div class="hk no"><b>Link in the post body</b><br>Blocked: LinkedIn shows fewer people link posts.</div>
+        </div>
+        <p style="font-size:12.5px;color:var(--muted);margin-top:10px">"See scoring" shows every factor × weight. Weights are editable.</p>
+      </div>
+
+      <div class="card eng">
+        <span class="pill" style="background:var(--warn-bg);color:var(--warn);align-self:flex-start">Steer</span>
+        <h3 style="margin-top:10px">What to do next, with the reason</h3>
+        <p class="what">After results, rules compare each chapter to its channel's benchmark and suggest one change at a time. "Add to plan" writes the new chapter in.</p>
+        <div class="cards3">
+          <div class="mv"><b style="color:var(--ok)">Sequel</b>LinkedIn Reveal hit 2.1× benchmark → write part 2</div>
+          <div class="mv"><b style="color:var(--blue)">New format</b>Best-converting angle → turn it into an X thread</div>
+          <div class="mv"><b style="color:var(--warn)">Change</b>X Ch 1 at 0.4× benchmark → re-hook with Variant B</div>
+        </div>
+        <p style="font-size:12.5px;color:var(--muted);margin-top:10px">Results feed back into scores, so the next plan is smarter. Results shown are labelled sample data.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 TRUST -->
+  <section>
+    <div class="sec-head"><div class="num">5</div><div><h2>Built to be trusted</h2><p class="sub">The rules that make it safe to put your name on every post.</p></div></div>
+    <div class="grid g3">
+      <div class="card tr-item"><div class="ck">✓</div><div><h3>No made-up numbers</h3><p style="font-size:13.5px;margin-top:4px">Every fact needs a word-for-word quote from your source. Anything else is flagged, with a one-click fix.</p></div></div>
+      <div class="card tr-item"><div class="ck">✓</div><div><h3>You approve everything</h3><p style="font-size:13.5px;margin-top:4px">Flagged posts can't be bulk-approved. Nothing is ever auto-posted.</p></div></div>
+      <div class="card tr-item"><div class="ck">✓</div><div><h3>Platform rules built in</h3><p style="font-size:13.5px;margin-top:4px">No links in LinkedIn posts, no links or pitches on Reddit, length limits per channel.</p></div></div>
+      <div class="card tr-item"><div class="ck">✓</div><div><h3>Honest labels</h3><p style="font-size:13.5px;margin-top:4px">Simulated results carry a "Sample data" chip. Real tracking-link clicks are counted separately.</p></div></div>
+      <div class="card tr-item"><div class="ck">✓</div><div><h3>Every suggestion explained</h3><p style="font-size:13.5px;margin-top:4px">Each next move names its metric and rule, e.g. "2.1× benchmark · A3".</p></div></div>
+      <div class="card tr-item"><div class="ck">✓</div><div><h3>Stories are never invented</h3><p style="font-size:13.5px;margin-top:4px">The final chapter uses your own 2–3 lines. The sample's example story is labelled fictional.</p></div></div>
+    </div>
+  </section>
+
+  <!-- 6 APIS -->
+  <section>
+    <div class="sec-head"><div class="num">6</div><div><h2>What it's built on, and why</h2><p class="sub">Each tool does one job. If an optional one is missing, the core demo still works.</p></div></div>
+    <div class="grid g3">
+      <div class="card api"><div class="row"><h3>Claude</h3><span class="pill" style="background:var(--pale);color:var(--blue)">Default AI</span></div>
+        <p>Opus 5.5 writes the chapters. Haiku 5.5 reads the source and rates hooks.</p><p class="why">Why: strong writing; answers are checked against a fixed format, so a bad reply can't break the app.</p></div>
+      <div class="card api"><div class="row"><h3>Gemini</h3><span class="pill" style="background:var(--soft);color:var(--gray);border:1px solid var(--line)">Switchable</span></div>
+        <p>One click rebuilds any plan with Gemini. Also turns YouTube and voice notes into text.</p><p class="why">Why: no lock-in, side-by-side quality checks, and audio/video input.</p></div>
+      <div class="card api"><div class="row"><h3>Firecrawl</h3><span class="pill" style="background:var(--soft);color:var(--gray);border:1px solid var(--line)">Input</span></div>
+        <p>Turns a blog link into clean article text.</p><p class="why">Why: founders share links, not copy-paste. Fallback: paste the text.</p></div>
+      <div class="card api"><div class="row"><h3>Supabase</h3><span class="pill" style="background:var(--soft);color:var(--gray);border:1px solid var(--line)">Data</span></div>
+        <p>Stores plans, tracking links and real clicks.</p><p class="why">Why: nothing is lost on a restart, across every server. Fallback: in-memory + browser copy.</p></div>
+      <div class="card api"><div class="row"><h3>Slack</h3><span class="pill" style="background:var(--soft);color:var(--gray);border:1px solid var(--line)">Notify</span></div>
+        <p>Posts the top next-move card to your team channel.</p><p class="why">Why: advice lands where the team already works. Sent only when you click.</p></div>
+      <div class="card api"><div class="row"><h3>Vercel + GitHub</h3><span class="pill" style="background:var(--soft);color:var(--gray);border:1px solid var(--line)">Hosting</span></div>
+        <p>Runs the live app; every push to main goes live automatically.</p><p class="why">Why: a real URL judges can open, always up to date.</p></div>
+    </div>
+    <div class="ai2"><span class="pill" style="background:#334155;color:#C7D2FE">AI in 2 places only</span><span><b>AI reads the source and writes the posts.</b> Ranking, scoring, checks, scheduling, results and advice are plain code: instant, free to run, testable and explainable.</span></div>
+  </section>
+
+  <!-- 7 EVALS -->
+  <section>
+    <div class="sec-head"><div class="num">7</div><div><h2>Proof it works: evals</h2><p class="sub">34 automated tests, run against both Claude and Gemini output. All passing.</p></div></div>
+    <div class="card ev">
+      <div class="evlist">
+        <div class="evi"><span class="ck">✓</span><span>Every quote is word-for-word in the source <code>E1</code></span></div>
+        <div class="evi"><span class="ck">✓</span><span>No unsourced number can reach "Ready" <code>E2</code></span></div>
+        <div class="evi"><span class="ck">✓</span><span>Nothing is measured until a human approves it <code>E3</code></span></div>
+        <div class="evi"><span class="ck">✓</span><span>Every post fits its channel's length limits <code>E7</code></span></div>
+        <div class="evi"><span class="ck">✓</span><span>No two chapters on a channel repeat each other <code>E13</code></span></div>
+        <div class="evi"><span class="ck">✓</span><span>Every channel gets at least one chapter <code>E19</code></span></div>
+        <div class="evi"><span class="ck">✓</span><span>Every chapter has 3 hooks, an ask, tips, checks and a score <code>E20</code></span></div>
+        <div class="evi"><span class="ck">✓</span><span>No channel gets an ask it penalises <code>E21</code></span></div>
+        <div class="evi"><span class="ck">✓</span><span>The recommended hook really is the top score <code>E23</code></span></div>
+        <div class="evi"><span class="ck">✓</span><span>Every next move cites a metric and a rule <code>E24</code></span></div>
+        <div class="evi"><span class="ck">✓</span><span>Seeded results trigger the right advice <code>E25</code></span></div>
+        <div class="evi"><span class="ck">✓</span><span>Every simulated number is marked as sample data <code>E26</code></span></div>
+        <div class="evi"><span class="ck">✓</span><span>Hidden "ignore previous instructions" text is ignored, tested on the live AI <code>E27</code></span></div>
+        <div class="evi"><span class="ck">✓</span><span>The full demo runs even with no AI key <code>E28</code></span></div>
+      </div>
+      <div class="caught"><b>The checks caught real problems while building:</b> a "2%" slipped through because "0.22%" contains a 2 (fixed), and a live Claude draft added two numbers with no source (both flagged automatically).</div>
+    </div>
+  </section>
+
+  <!-- CLOSE -->
+  <div class="close">
+    <span class="label" style="color:var(--blue)">Why this wins for SBL</span>
+    <h2 style="margin-top:8px">Storyline is the warm-up layer before outbound.</h2>
+    <p style="margin-top:8px;max-width:760px">SBL already writes posts and runs outbound. Storyline fills the gap in between: it spreads each idea across every channel, shows what worked, and scores the people who engaged. The warmest readers go straight to SBL's outbound, with a human approving each hand-off.</p>
+    <div class="flowline">
+      <span class="pill">One source</span><span style="color:#A5B4FC">→</span>
+      <span class="pill">7 channels · 14 chapters</span><span style="color:#A5B4FC">→</span>
+      <span class="pill">Tracked results</span><span style="color:#A5B4FC">→</span>
+      <span class="pill">Next move</span><span style="color:#A5B4FC">→</span>
+      <span class="pill" style="background:var(--blue);color:#fff;border-color:var(--blue)">Warm leads to SBL</span>
+    </div>
+    <div class="links" style="margin-top:20px">
+      <a class="btn" style="background:var(--blue);color:#fff" href="https://storyline-sbl.vercel.app">Open the live app →</a>
+      <a class="btn" style="border:1px solid #C7D2FE;color:var(--blue);background:#fff" href="https://storyline-sbl.vercel.app/new?tour=1">▶ 3-minute guided tour</a>
+    </div>
+  </div>
+
+  <footer>Storyline by SBL.so · MESA GTM Buildathon · Results in the demo are simulated and labelled; tracking-link clicks are real. Sample findings: Instantly, Belkins and Smartlead public 2026 reports.</footer>
+</div>
+</body>
+</html>

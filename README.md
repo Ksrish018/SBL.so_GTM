@@ -1,6 +1,6 @@
 # Storyline by SBL.so
 
-**Live demo:** https://storyline-sbl.vercel.app · **3-minute guided tour:** https://storyline-sbl.vercel.app/new?tour=1
+**Live demo:** https://storyline-sbl.vercel.app · **3-minute guided tour:** https://storyline-sbl.vercel.app/new?tour=1 · **One-page overview:** https://storyline-sbl.vercel.app/infographic.html
 
 Deploys: every push to `main` deploys to production on Vercel automatically (project `mesa20/storyline-sbl`); other branches get preview URLs.
 
