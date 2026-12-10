@@ -2,6 +2,8 @@
 
 **Live demo:** https://storyline-sbl.vercel.app · **3-minute guided tour:** https://storyline-sbl.vercel.app/new?tour=1
 
+Deploys: every push to `main` deploys to production on Vercel automatically (project `mesa20/storyline-sbl`); other branches get preview URLs.
+
 One piece of content. Weeks of stories. Turns one source into chapters across all 7 channels (Spread), scores hooks and CTAs per channel (Sharpen), and recommends the next move from results (Steer).
 
 ```
