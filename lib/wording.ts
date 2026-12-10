@@ -1,5 +1,5 @@
 import type { Campaign } from "./types";
-import { callJSON, MODEL_FAST } from "./ai/gemini";
+import { llmJSON } from "./ai/llm";
 import { WordCardsSchema } from "./ai/schemas";
 import { wordCardsPrompt, SYSTEM_GUARD } from "./ai/prompts";
 import { numbersIn } from "./engine/text";
@@ -30,7 +30,7 @@ export async function wordResults(c: Campaign): Promise<void> {
   const facts = `SUMMARY FACTS: ${summary}\n\nCARDS:\n${recs.map((r) => `id=${r.id} | ${r.cardType} | title: ${r.title} | reason: ${r.reason} | metric: ${r.metric}`).join("\n")}`;
   const allowed = new Set(numbersIn(facts));
   const ok = (s: string) => numbersIn(s).every((n) => allowed.has(n));
-  const out = await callJSON({ model: MODEL_FAST(), system: SYSTEM_GUARD, prompt: wordCardsPrompt(facts), schema: WordCardsSchema, label: "word_card", timeoutMs: 15000 });
+  const out = await llmJSON({ provider: c.provider, role: "fast", system: SYSTEM_GUARD, prompt: wordCardsPrompt(facts), schema: WordCardsSchema, label: "word_card", timeoutMs: 20000 });
   if (!out) return;
   if (ok(out.summary)) c.plainWords = out.summary;
   for (const card of out.cards) {

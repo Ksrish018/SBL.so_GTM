@@ -39,7 +39,10 @@ export default function NewContent() {
   const [err, setErr] = useState("");
   const [url, setUrl] = useState("");
   const [ytUrl, setYtUrl] = useState("");
-  const [cfg, setCfg] = useState<{ firecrawl?: boolean; gemini?: boolean; supabase?: boolean; slack?: boolean }>({});
+  const [cfg, setCfg] = useState<{ firecrawl?: boolean; gemini?: boolean; claude?: boolean; supabase?: boolean; slack?: boolean; defaultProvider?: "claude" | "gemini"; models?: Record<string, { write: string; fast: string }> }>({});
+  const [provider, setProvider] = useState<"claude" | "gemini">("claude");
+  useEffect(() => { const p = localStorage.getItem("storyline:provider"); if (p === "claude" || p === "gemini") setProvider(p); }, []);
+  const pickProvider = (p: "claude" | "gemini") => { setProvider(p); localStorage.setItem("storyline:provider", p); };
   useEffect(() => { fetch("/api/config").then((r) => r.json()).then(setCfg).catch(() => {}); }, []);
   const timer = useRef<ReturnType<typeof setInterval> | null>(null);
 
@@ -49,7 +52,7 @@ export default function NewContent() {
     try {
       const brand = JSON.stringify({ name: brandName, tone, banned: banned.split(",").map((s) => s.trim()).filter(Boolean) });
       let c: Campaign;
-      const fields = { goal, audience: sample ? "" : audience, brand, pastPosts, storyLines: story, ...(tab === "url" && !sample ? { url } : {}), ...(tab === "yt" && !sample ? { youtube: ytUrl } : {}) };
+      const fields = { goal, provider, audience: sample ? "" : audience, brand, pastPosts, storyLines: story, ...(tab === "url" && !sample ? { url } : {}), ...(tab === "yt" && !sample ? { youtube: ytUrl } : {}) };
       if (!sample && (tab === "file" || tab === "voice") && file) {
         const fd = new FormData(); fd.append("file", file); Object.entries(fields).forEach(([k, v]) => fd.append(k, v));
         const r = await fetch("/api/extract", { method: "POST", body: fd });
@@ -118,7 +121,7 @@ export default function NewContent() {
               <label htmlFor="yt" className="label">YouTube link</label>
               <input id="yt" type="url" value={ytUrl} onChange={(e) => setYtUrl(e.target.value)} placeholder="https://www.youtube.com/watch?v=…"
                 className="mt-2 w-full rounded-xl border border-line2 bg-soft px-4 py-3 text-[14px] focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary/30" />
-              <p className="text-[12px] text-muted mt-1.5">Gemini watches the video and writes a transcript. Public videos only; long videos take a minute or two.</p>
+              <p className="text-[12px] text-muted mt-1.5">Gemini watches the video and writes a transcript (Claude doesn&apos;t take video), then your chosen model builds the plan. Public videos only.</p>
             </div>
           )}
           {tab === "voice" && (
@@ -126,7 +129,7 @@ export default function NewContent() {
               <input type="file" accept=".mp3,.m4a,.wav,.ogg,.webm,.aac,.flac,audio/*" className="sr-only" onChange={(e) => setFile(e.target.files?.[0] ?? null)} />
               <div className="w-11 h-11 rounded-full bg-pale text-primary grid place-items-center text-xl">🎙</div>
               <div className="font-semibold text-heading">Upload a voice note</div>
-              <div className="text-[13px] text-muted">MP3, M4A, WAV or OGG, up to 19 MB. We transcribe it, then build the plan.</div>
+              <div className="text-[13px] text-muted">MP3, M4A, WAV or OGG, up to 19 MB. Gemini transcribes it; your chosen model builds the plan.</div>
               {file && <span className="pill bg-ok-bg text-ok mt-2">✓ {file.name}</span>}
             </label>
           )}
@@ -170,6 +173,22 @@ export default function NewContent() {
             <label htmlFor="aud" className="label">Who is it for?</label>
             <input id="aud" className="mt-2 w-full border border-line2 rounded-lg px-3 py-2 text-[14px]" value={audience} onChange={(e) => setAudience(e.target.value)} />
             <p className="text-[12px] text-muted mt-1.5">Guessed from your content. Change it if it's wrong.</p>
+          </div>
+          <div className="card p-4">
+            <span className="label">AI model</span>
+            <div className="mt-2 grid grid-cols-2 gap-1.5 bg-soft p-1 rounded-lg" role="radiogroup" aria-label="AI model">
+              {(["claude", "gemini"] as const).map((p) => {
+                const on = cfg[p] !== false; const m = cfg.models?.[p];
+                return (
+                  <button key={p} role="radio" aria-checked={provider === p} disabled={!on} onClick={() => pickProvider(p)}
+                    className={`py-1.5 px-2 rounded-md text-left ${provider === p ? "bg-white shadow-sm" : ""} ${on ? "" : "opacity-40 cursor-not-allowed"}`}>
+                    <div className={`text-[13px] font-semibold ${provider === p ? "text-primary" : "text-body2"}`}>{p === "claude" ? "Claude" : "Gemini"}</div>
+                    <div className="text-[11px] text-muted leading-tight">{m ? `${m.write} + ${m.fast.replace(/^(Claude|Gemini) /, "")}` : p === "claude" ? "Opus 5.5 + Haiku 5.5" : "Flash + Flash-Lite"}</div>
+                  </button>
+                );
+              })}
+            </div>
+            <p className="text-[12px] text-muted mt-2">Writes the chapters and rates hooks. Scoring, checks and advice are code, so they work the same on both. You can rebuild a plan with the other model later.</p>
           </div>
           <div className="card p-4">
             <span className="label">Goal</span>

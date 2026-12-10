@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { loadCampaign, saveCampaign } from "@/lib/store";
 import { finalize } from "@/lib/engine/plan";
-import { callJSON, MODEL_WRITE } from "@/lib/ai/gemini";
+import { llmJSON } from "@/lib/ai/llm";
 import { SYSTEM_GUARD } from "@/lib/ai/prompts";
 import { CHANNELS } from "@/lib/engine/channels";
 import { numbersIn, numberTraced, sentences } from "@/lib/engine/text";
@@ -38,7 +38,7 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
   }
   else {
     const used = c.extract.claims.filter((x) => ch.claimIdsUsed.includes(x.id));
-    const r = await callJSON({ model: MODEL_WRITE(), system: SYSTEM_GUARD, schema: Out, label: `quick_edit:${type}`,
+    const r = await llmJSON({ provider: c.provider, role: "write", system: SYSTEM_GUARD, schema: Out, label: `quick_edit:${type}`,
       prompt: `${EDITS[type] ?? EDITS.rewrite}\nChannel: ${CHANNELS[ch.channel].display} (${CHANNELS[ch.channel].nativeFormat}, limit ${CHANNELS[ch.channel].limitLabel}). Keep the same channel format and rules (no links on LinkedIn/Reddit/Instagram). Use only these facts; every number must come from them: ${JSON.stringify(used.map((u) => u.text))}\nVoice: ${c.voice.rules.join("; ")}\n\nBODY:\n${ch.body}` });
     const before = ch.body;
     next.body = r?.body ?? codeEdit(type, ch.body);

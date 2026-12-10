@@ -21,6 +21,7 @@ export default function StoryPlan({ params }: { params: Promise<{ id: string }> 
   const [showAll, setShowAll] = useState(false);
   const [editing, setEditing] = useState<string | null>(null);
   const [weights, setWeights] = useState(false);
+  const [rebuilding, setRebuilding] = useState(false);
   // Guided tour can select a chapter (e.g. LinkedIn Ch 3) even before the plan has loaded.
   const [pending, setPending] = useState<{ channel: string; n: number } | null>(null);
   useEffect(() => {
@@ -66,7 +67,16 @@ export default function StoryPlan({ params }: { params: Promise<{ id: string }> 
             {c.source.pages && <span className="pill bg-white border border-line text-body2">{c.source.pages} pages</span>}
             <span className="pill bg-white border border-line text-body2">For: {c.audience}</span>
             <span className="pill bg-pale text-primary">Goal: {c.goal}</span>
-            <span className="pill bg-soft border border-line text-muted" title="How the drafts were written">{c.aiMode === "live" ? "✦ Written live by Gemini" : c.aiMode === "fixture" ? "✦ Demo fixture (Gemini output, cached)" : "Template drafts (no AI)"}</span>
+            <span className="pill bg-soft border border-line text-muted" title="How the drafts were written">{c.aiMode === "live" ? `✦ Written live by ${c.aiModel ?? "AI"}` : c.aiMode === "fixture" ? `✦ Demo fixture (${c.aiModel ?? "AI"} output, cached)` : "Template drafts (no AI)"}</span>
+            <button className="pill bg-white border border-line2 text-primary hover:bg-pale disabled:opacity-50" disabled={rebuilding}
+              onClick={async () => {
+                const other = c.provider === "gemini" ? "claude" : "gemini";
+                if (!confirm(`Rebuild every chapter with ${other === "claude" ? "Claude" : "Gemini"}? Your edits to chapters will be replaced.`)) return;
+                setRebuilding(true);
+                try { setC(await api<Campaign>("/api/plan", { campaignId: c.id, campaign: c, provider: other }, c.id), false); } finally { setRebuilding(false); }
+              }}>
+              {rebuilding ? "Rebuilding…" : `⇄ Rebuild with ${c.provider === "gemini" ? "Claude" : "Gemini"}`}
+            </button>
           </div>
         </div>
         <div className="flex gap-2">

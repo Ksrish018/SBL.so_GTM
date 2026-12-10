@@ -5,6 +5,7 @@ import type { Goal } from "@/lib/types";
 import { scrapeUrl } from "@/lib/integrations/firecrawl";
 import { AUDIO_TYPES, docxText, transcribeAudio, transcribeYouTube } from "@/lib/integrations/media";
 import type { Campaign } from "@/lib/types";
+import { resolveProvider } from "@/lib/ai/llm";
 
 export const maxDuration = 300;
 
@@ -47,9 +48,10 @@ export async function POST(req: Request) {
   }
   if (!text.trim()) return NextResponse.json({ error: "No content to read" }, { status: 400 });
 
-  const [{ ex, mode }, voice] = await Promise.all([extract(text, sample), voiceFrom(body.pastPosts ?? "")]);
+  const provider = resolveProvider(body.provider);
+  const [{ ex, mode }, voice] = await Promise.all([extract(text, sample, provider), voiceFrom(body.pastPosts ?? "", provider)]);
   const brand = body.brand ? JSON.parse(body.brand) : undefined;
-  const c = newCampaign({ text, kind, label, pages, filename, goal, audience: body.audience || ex.guessedAudience, brand, voice, storyLines: body.storyLines });
+  const c = newCampaign({ text, kind, label, pages, filename, goal, audience: body.audience || ex.guessedAudience, brand, voice, storyLines: body.storyLines, provider });
   c.extract = ex; c.aiMode = mode;
   await saveCampaign(c);
   return NextResponse.json(c);

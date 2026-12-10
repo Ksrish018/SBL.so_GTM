@@ -72,6 +72,8 @@ export interface Campaign {
   realClicks: Record<string, number>;
   aiMode: "live" | "fixture" | "template";
   plainWords?: string; slackSentAt?: string;
+  /** AI provider this plan was built with (switchable per plan) and the writing model label shown in the UI. */
+  provider?: "claude" | "gemini"; aiModel?: string;
   /** Learning loop: measured results per "<channel>" and "<channel>|<angleType>" (PRD §7.10). */
   pastResults?: Record<string, { n: number; observed: number }>;
   /** Debug drawer: per-channel post-score weights (each row must sum to 100). */

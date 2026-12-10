@@ -1,0 +1,878 @@
+{
+  "linkedin|hook,reveal,payoff": [
+    {
+      "title": "Most replies come from the first email",
+      "hooks": [
+        {
+          "approach": "data",
+          "text": "58% of all cold email replies come from step one.\nThe follow-ups you agonize over? They're reminders. Not the main event.",
+          "claimIds": [
+            "c1"
+          ],
+          "ratings": {
+            "specificity": 4,
+            "curiosity": 3,
+            "clarity": 4
+          }
+        },
+        {
+          "approach": "story",
+          "text": "I used to spend more time on follow-up five than on email one.\nThen I looked at where replies actually come from.",
+          "claimIds": [],
+          "ratings": {
+            "specificity": 2,
+            "curiosity": 3,
+            "clarity": 3
+          }
+        },
+        {
+          "approach": "contrarian",
+          "text": "\"The fortune is in the follow-up\" is half true.\nThe bigger half of replies happens before any follow-up is sent.",
+          "claimIds": [
+            "c1",
+            "c2"
+          ],
+          "ratings": {
+            "specificity": 2,
+            "curiosity": 3,
+            "clarity": 3
+          }
+        }
+      ],
+      "body": "Here's what the numbers say about a cold sequence.\n\nStep one gets 58% of all replies.\nFollow-ups add the other 42%.\n\nPer email, the drop is steep.\nFirst email: 1.18% reply rate.\nSeventh email: 0.33%.\n\nSo follow-ups matter. They catch people who missed you.\nBut they rarely save a weak opener.\n\nWhat I take from it:\nWrite email one like it's the only one.\nThen treat follow-ups as polite nudges.\n\nThere's a catch, though.\nMost of us don't know if our own first email is good.\nBecause we compare it to the wrong number.\n\nHow much of your week goes into email one versus the follow-ups?\n\n#ColdEmail #B2BSales #Founders",
+      "ctaOptions": [
+        {
+          "rung": "comment",
+          "text": "Comment FIRST and I'll DM you the full reply-rate digest."
+        },
+        {
+          "rung": "save",
+          "text": "Save this before you write your next sequence."
+        }
+      ],
+      "teases": "Next: why your reply rate might look fine, or awful, depending on which average you pick.",
+      "claimIdsUsed": [
+        "c1",
+        "c2",
+        "c3"
+      ],
+      "firstComment": "Full digest: [link]"
+    },
+    {
+      "title": "You're probably comparing to the wrong average",
+      "hooks": [
+        {
+          "approach": "data",
+          "text": "3.43%. 0.74%. 0.45%.\nAll three get called the cold email reply rate benchmark. They measure different things.",
+          "claimIds": [
+            "c5",
+            "c6",
+            "c7"
+          ],
+          "ratings": {
+            "specificity": 4,
+            "curiosity": 4,
+            "clarity": 4
+          }
+        },
+        {
+          "approach": "story",
+          "text": "On Monday I said 58% of replies come from email one.\nThe obvious next question: is my email one any good? That's where it got messy.",
+          "claimIds": [
+            "c1"
+          ],
+          "ratings": {
+            "specificity": 2,
+            "curiosity": 3,
+            "clarity": 3
+          }
+        },
+        {
+          "approach": "contrarian",
+          "text": "There is no single cold email benchmark.\nIf yours looks great, you may have just picked the friendliest one.",
+          "claimIds": [
+            "c8"
+          ],
+          "ratings": {
+            "specificity": 2,
+            "curiosity": 3,
+            "clarity": 4
+          }
+        }
+      ],
+      "body": "Three numbers I've seen quoted as the benchmark:\n\nInstantly: 3.43% average. Top performers above 10%.\nBelkins: 0.45% average across 2025 campaigns, per email sent.\nMedian sender: 0.74%.\n\nThey're not like-for-like.\nOne is an average. One is an average per email sent. One is a median.\n\nThe mistake I see:\nOr look at 0.45% and relax.\nSame result. Opposite conclusions.\n\nWho you email shifts it too.\nFounders and owners reply at 0.57%. C-level at 0.42%.\nCompanies with 0-10 employees: 0.72%. 10,000+: 0.22%.\n\nMy rule now:\nPick one benchmark that measures what you measure.\nMatch it to your audience.\nThen stop switching.\n\nWhich number have you been comparing against?\n\n#ColdEmail #B2BSales #Founders",
+      "ctaOptions": [
+        {
+          "rung": "comment",
+          "text": "Comment BENCHMARK and I'll DM you the digest with all sources side by side."
+        },
+        {
+          "rung": "save",
+          "text": "Save this for the next time someone quotes a reply rate at you."
+        }
+      ],
+      "teases": "Next: what happened in an example when a first email went from 140 words to 45.",
+      "claimIdsUsed": [
+        "c1",
+        "c5",
+        "c6",
+        "c7",
+        "c8",
+        "c9",
+        "c10"
+      ],
+      "firstComment": "Full digest: [link]"
+    },
+    {
+      "title": "Cut the first email to under 50 words",
+      "hooks": [
+        {
+          "approach": "data",
+          "text": "First emails under 50 words earn the highest reply rate: 1.47%.\nMost of the openers I see are three times that long.",
+          "claimIds": [
+            "c4"
+          ],
+          "ratings": {
+            "specificity": 5,
+            "curiosity": 3,
+            "clarity": 4
+          }
+        },
+        {
+          "approach": "story",
+          "text": "Picture a first email at 140 words.\nNow picture it at 45. Here's an example of what that cut looks like.",
+          "claimIds": [
+            "c11"
+          ],
+          "ratings": {
+            "specificity": 4,
+            "curiosity": 4,
+            "clarity": 4
+          }
+        },
+        {
+          "approach": "contrarian",
+          "text": "Your first email doesn't need more context.\nIt needs less of almost everything.",
+          "claimIds": [
+            "c4"
+          ],
+          "ratings": {
+            "specificity": 2,
+            "curiosity": 3,
+            "clarity": 4
+          }
+        }
+      ],
+      "body": "Example, not a real result:\nA team cuts its first email from 140 words to 45.\nWithin two weeks, replies feel warmer.\n\nMost founders I talk to sit at around 2% reply rates, and they still blame the follow-ups.\n\nIt's illustrative. But it lines up with the data.\nFirst emails under 50 words earn 1.47%, the highest reply rate.\n\nWhat a 45-word email forces you to drop:\nThe company history.\nThe feature list.\nThe second ask.\n\nWhat's left: who you are, why them, one question.\n\nRecap of this week:\n1. 58% of replies come from email one. Write it like it's the only one.\n2. Benchmarks aren't like-for-like. Pick one and match your audience.\n3. Keep email one under 50 words.\n\nCount the words in your current opener. What's the number?\n\n#ColdEmail #B2BSales #Founders",
+      "ctaOptions": [
+        {
+          "rung": "dm_keyword",
+          "text": "Comment SHORT and I'll DM you the full digest, including the under-50-word data."
+        },
+        {
+          "rung": "comment",
+          "text": "Reply with your opener's word count. I'll tell you what I'd cut."
+        },
+        {
+          "rung": "save",
+          "text": "Save this recap for your next sequence rewrite."
+        }
+      ],
+      "teases": null,
+      "claimIdsUsed": [
+        "c1",
+        "c4",
+        "c8",
+        "c11"
+      ],
+      "firstComment": "Full digest: [link]"
+    }
+  ],
+  "newsletter|hook,reveal,payoff": [
+    {
+      "title": "Most replies come from your first email",
+      "hooks": [
+        {
+          "approach": "data",
+          "text": "58% of replies come from email one",
+          "claimIds": [
+            "c1"
+          ],
+          "ratings": {
+            "specificity": 4,
+            "curiosity": 3,
+            "clarity": 4
+          }
+        },
+        {
+          "approach": "story",
+          "text": "I kept tuning follow-ups. Wrong email.",
+          "claimIds": [],
+          "ratings": {
+            "specificity": 2,
+            "curiosity": 3,
+            "clarity": 3
+          }
+        },
+        {
+          "approach": "contrarian",
+          "text": "Your follow-ups are not the main event",
+          "claimIds": [
+            "c1",
+            "c2"
+          ],
+          "ratings": {
+            "specificity": 2,
+            "curiosity": 2,
+            "clarity": 4
+          }
+        }
+      ],
+      "body": "Previously on: nothing yet. This is part 1.\n\nMost founder-sellers I talk to spend their time on step five. Step one gets a quick draft and a send.\n\nThat is backwards. Here is why, and what I am changing over the next two issues.\n\nThe numbers:\n- 58% of all replies come from step one of a cold email campaign.\n- Follow-ups contribute 42% of total replies.\n- The first email earns a 1.18% reply rate. The seventh earns 0.33%.\n\nFollow-ups still matter. But they are reminders. The first email does most of the work, and it decays from there.\n\nSo the question is not \"how many follow-ups?\" It is \"is my first email good enough to carry the sequence?\"\n\nBefore you answer that, you need to know what a good reply rate even is. That part is messier than it looks.\n\nI put the full breakdown in one place. Want it?",
+      "ctaOptions": [
+        {
+          "rung": "click",
+          "text": "Read the full first-email breakdown"
+        },
+        {
+          "rung": "reply",
+          "text": "Reply with how many steps your sequence has."
+        },
+        {
+          "rung": "subscribe",
+          "text": "Subscribe to get parts 2 and 3"
+        }
+      ],
+      "teases": "Next: why the reply-rate benchmark you compare against is probably the wrong one.",
+      "claimIdsUsed": [
+        "c1",
+        "c2",
+        "c3"
+      ],
+      "subject": "Your first cold email does most of the work",
+      "firstComment": ""
+    },
+    {
+      "title": "You are comparing against the wrong benchmark",
+      "hooks": [
+        {
+          "approach": "data",
+          "text": "3.43%, 0.45%, or 0.74%? Pick one.",
+          "claimIds": [
+            "c5",
+            "c6",
+            "c7"
+          ],
+          "ratings": {
+            "specificity": 4,
+            "curiosity": 4,
+            "clarity": 4
+          }
+        },
+        {
+          "approach": "story",
+          "text": "I once called 0.6% a bad result. Maybe not.",
+          "claimIds": [],
+          "ratings": {
+            "specificity": 3,
+            "curiosity": 3,
+            "clarity": 3
+          }
+        },
+        {
+          "approach": "contrarian",
+          "text": "The reply-rate average is not your benchmark",
+          "claimIds": [
+            "c8"
+          ],
+          "ratings": {
+            "specificity": 2,
+            "curiosity": 2,
+            "clarity": 3
+          }
+        }
+      ],
+      "body": "Previously on: 58% of replies come from your first email, so that email matters most.\n\nOn Monday I said you need to know what a good reply rate is before judging your first email. Here is the problem.\n\nThere are three popular numbers, and they disagree:\n- Instantly: 3.43% average, top performers above 10%.\n- Belkins: 0.45% average across 2025 campaigns, per email sent.\n- Median sender: 0.74%.\n\nThese are not like-for-like. One is an average, one is an average per email sent, one is a median. Teams grab whichever makes them look good, or bad, and misread their own results.\n\nWho you email shifts it too. Founders and owners reply at 0.57%, more than C-level at 0.42%. Companies with 0-10 employees reply at 0.72%. Enterprises with 10,000+ reply at 0.22%.\n\nMy rule: know how your number is calculated, then compare against a benchmark built the same way.\n\nHow do you calculate yours?",
+      "ctaOptions": [
+        {
+          "rung": "click",
+          "text": "See the benchmark comparison table"
+        },
+        {
+          "rung": "reply",
+          "text": "Reply with your reply rate and how you measure it."
+        }
+      ],
+      "teases": "Next: what happened to an example first email cut from 140 words to 45.",
+      "claimIdsUsed": [
+        "c5",
+        "c6",
+        "c7",
+        "c8",
+        "c9",
+        "c10"
+      ],
+      "subject": "Which reply-rate average are you using?",
+      "firstComment": ""
+    },
+    {
+      "title": "Cutting a first email from 140 words to 45",
+      "hooks": [
+        {
+          "approach": "data",
+          "text": "Under 50 words: the highest reply rate, 1.47%",
+          "claimIds": [
+            "c4"
+          ],
+          "ratings": {
+            "specificity": 5,
+            "curiosity": 3,
+            "clarity": 4
+          }
+        },
+        {
+          "approach": "story",
+          "text": "I tried cutting a cold email by two-thirds",
+          "claimIds": [],
+          "ratings": {
+            "specificity": 3,
+            "curiosity": 4,
+            "clarity": 3
+          }
+        },
+        {
+          "approach": "contrarian",
+          "text": "Your first email needs fewer words, not more",
+          "claimIds": [
+            "c4"
+          ],
+          "ratings": {
+            "specificity": 2,
+            "curiosity": 3,
+            "clarity": 4
+          }
+        }
+      ],
+      "body": "Previously on: benchmarks disagree, so measure your reply rate the same way as whatever you compare it to.\n\nThis is the last part. It ties the first two together.\n\nFirst emails under 50 words earn the highest reply rate, 1.47%. Combine that with part 1: the first email carries most replies. So the cheapest fix is a shorter first email.\n\nExample, not a real result: we cut our first email from 140 words to 45, and replies felt warmer within two weeks.\n\nWhat cutting usually means:\n- One problem, not three.\n- No company history.\n- One question at the end.\n\nRecap of the series:\n1. Most replies come from email one.\n2. Compare your rate to a benchmark built the same way.\n3. Keep email one under 50 words.\n\nWill you cut yours this week?",
+      "ctaOptions": [
+        {
+          "rung": "click",
+          "text": "Get the under-50-word first email template"
+        },
+        {
+          "rung": "reply",
+          "text": "Reply with your first email. I will tell you what to cut."
+        }
+      ],
+      "teases": null,
+      "claimIdsUsed": [
+        "c4",
+        "c11"
+      ],
+      "subject": "From 140 words to 45: a shorter first email",
+      "firstComment": ""
+    }
+  ],
+  "x|hook,twist": [
+    {
+      "title": "Most replies come from the first email",
+      "hooks": [
+        {
+          "approach": "data",
+          "text": "58% of cold email replies come from step one. Not step four. Not the clever breakup email. The first one. Most founders spend their effort on the wrong part of the sequence.",
+          "claimIds": [
+            "c1"
+          ],
+          "ratings": {
+            "specificity": 4,
+            "curiosity": 3,
+            "clarity": 4
+          }
+        },
+        {
+          "approach": "story",
+          "text": "I used to write the first cold email fast and spend hours tuning follow-ups. Then I looked at where replies actually come from. I had it backwards.",
+          "claimIds": [],
+          "ratings": {
+            "specificity": 2,
+            "curiosity": 3,
+            "clarity": 3
+          }
+        },
+        {
+          "approach": "contrarian",
+          "text": "\"The money is in the follow-up\" is half true at best. Follow-ups are reminders. The first email is the main event. Here is what the numbers say.",
+          "claimIds": [
+            "c1",
+            "c2"
+          ],
+          "ratings": {
+            "specificity": 2,
+            "curiosity": 3,
+            "clarity": 3
+          }
+        }
+      ],
+      "body": "The split: 58% of replies come from email one. Follow-ups bring the other 42%. That is real, but it is the smaller share.\n\nThe decay is steep. The first email earns a 1.18% reply rate. The seventh earns 0.33%. Every step after the first is working with a smaller audience.\n\nShort wins. First emails under 50 words earn the highest reply rate, 1.47%.\n\nSo my rule now: spend most of my writing time on email one. Cut it under 50 words. Treat follow-ups as short nudges, not new pitches.\n\nNext: why the reply rate you compare yourself to is probably the wrong one. Want part 2? Reply \"2\".",
+      "ctaOptions": [
+        {
+          "rung": "reply",
+          "text": "Reply \"2\" and I'll send part 2."
+        },
+        {
+          "rung": "save",
+          "text": "Save this before you write your next sequence."
+        }
+      ],
+      "teases": "Next: published cold email benchmarks range from 0.45% to 3.43%, so which one is yours?",
+      "claimIdsUsed": [
+        "c1",
+        "c2",
+        "c3",
+        "c4"
+      ]
+    },
+    {
+      "title": "There is no single cold email benchmark",
+      "hooks": [
+        {
+          "approach": "data",
+          "text": "One source says the average cold email reply rate is 3.43%. Another says 0.45%. Both are published benchmarks. That gap is the whole lesson.",
+          "claimIds": [
+            "c5",
+            "c6"
+          ],
+          "ratings": {
+            "specificity": 4,
+            "curiosity": 4,
+            "clarity": 4
+          }
+        },
+        {
+          "approach": "story",
+          "text": "Last time I said the first email does most of the work. The next question I got: \"What reply rate should I expect?\" I went looking for one number. I found three.",
+          "claimIds": [],
+          "ratings": {
+            "specificity": 2,
+            "curiosity": 3,
+            "clarity": 3
+          }
+        },
+        {
+          "approach": "contrarian",
+          "text": "Stop asking \"what is a good cold email reply rate?\" There is no single answer. The benchmarks measure different things.",
+          "claimIds": [
+            "c8"
+          ],
+          "ratings": {
+            "specificity": 2,
+            "curiosity": 3,
+            "clarity": 4
+          }
+        }
+      ],
+      "body": "The numbers:\nInstantly: 3.43% average, top performers above 10%.\nBelkins: 0.45% average across 2025 campaigns, per email sent.\nMedian sender: 0.74%.\n\nThey are not like-for-like. One is an average. One is an average per email sent. One is a median. Comparing them is comparing different units.\n\nWho you email moves it too. Founders and owners reply at 0.57%, C-level at 0.42%. Companies with 0-10 employees reply at 0.72%, enterprises with 10,000+ at 0.22%.\n\nWhat I do: pick one way to measure, track my own baseline, and compare me to me. Not to a headline.\n\nI wrote up how I set that baseline: [link]\n\nWhich benchmark have you been measuring yourself against?",
+      "ctaOptions": [
+        {
+          "rung": "click",
+          "text": "How I set my own baseline: [link]"
+        },
+        {
+          "rung": "reply",
+          "text": "Reply with the benchmark you've been using."
+        },
+        {
+          "rung": "save",
+          "text": "Save this for the next time someone quotes a reply rate."
+        }
+      ],
+      "teases": null,
+      "claimIdsUsed": [
+        "c5",
+        "c6",
+        "c7",
+        "c8",
+        "c9",
+        "c10"
+      ]
+    }
+  ],
+  "video|hook,test": [
+    {
+      "title": "Most replies come from your first email",
+      "hooks": [
+        {
+          "approach": "data",
+          "text": "58% of cold email replies come from one email. Not the follow-ups.",
+          "claimIds": [
+            "c1"
+          ],
+          "ratings": {
+            "specificity": 4,
+            "curiosity": 3,
+            "clarity": 5
+          }
+        },
+        {
+          "approach": "story",
+          "text": "I used to write the first email fast and polish the follow-ups. Backwards.",
+          "claimIds": [],
+          "ratings": {
+            "specificity": 2,
+            "curiosity": 3,
+            "clarity": 4
+          }
+        },
+        {
+          "approach": "contrarian",
+          "text": "Everyone says the money is in the follow-up. The numbers say otherwise.",
+          "claimIds": [],
+          "ratings": {
+            "specificity": 2,
+            "curiosity": 3,
+            "clarity": 4
+          }
+        }
+      ],
+      "body": "[0–3s] On screen: Where do replies actually come from?\nVO: I looked at where cold email replies come from.\n[3–10s] On screen: Step one = 58% of replies\nVO: Step one of a campaign brings in 58% of all replies. One email.\n[10–18s] On screen: Follow-ups = 42%\nVO: Every follow-up combined adds 42%. That matters. But it's the smaller share.\n[18–30s] On screen: Email 1: 1.18% · Email 7: 0.33%\nVO: And it decays. The first email earns a 1.18% reply rate. The seventh earns 0.33%.\n[30–40s] On screen: Follow-ups remind. Email 1 decides.\nVO: So follow-ups are reminders. The first email is the main event. Most of us spend effort the other way round.\n[40–50s] On screen: Comment FIRST\nVO: Next I'll show what to do with that first email. Comment FIRST and I'll send you the breakdown. Where does your effort go today?",
+      "ctaOptions": [
+        {
+          "rung": "comment",
+          "text": "Comment FIRST and I'll send you the reply breakdown."
+        },
+        {
+          "rung": "save",
+          "text": "Save this before you write your next sequence."
+        },
+        {
+          "rung": "dm_keyword",
+          "text": "DM me FIRST for the step-by-step numbers."
+        }
+      ],
+      "teases": "Next: how to write that first email so it earns the reply, in under 50 words.",
+      "claimIdsUsed": [
+        "c1",
+        "c2",
+        "c3"
+      ]
+    },
+    {
+      "title": "Write a first email under 50 words",
+      "hooks": [
+        {
+          "approach": "data",
+          "text": "First emails under 50 words get the highest reply rate: 1.47%.",
+          "claimIds": [
+            "c4"
+          ],
+          "ratings": {
+            "specificity": 5,
+            "curiosity": 3,
+            "clarity": 4
+          }
+        },
+        {
+          "approach": "story",
+          "text": "Last time I said email one does most of the work. Here's how I write it.",
+          "claimIds": [],
+          "ratings": {
+            "specificity": 2,
+            "curiosity": 2,
+            "clarity": 3
+          }
+        },
+        {
+          "approach": "contrarian",
+          "text": "Your cold email doesn't need more context. It needs fewer words.",
+          "claimIds": [],
+          "ratings": {
+            "specificity": 2,
+            "curiosity": 3,
+            "clarity": 4
+          }
+        }
+      ],
+      "body": "[0–3s] On screen: Shorter first emails win\nVO: Last time I said step one does most of the work. So put the effort there.\n[3–12s] On screen: Under 50 words = 1.47% reply rate\nVO: First emails under 50 words earn the highest reply rate. 1.47%.\n[12–24s] On screen: Step 1: Research one line\nVO: Step one. Research one specific thing about the person. Write your first line from it. Spend your time here.\n[24–34s] On screen: Step 2: Cut to under 50 words\nVO: Step two. Cut everything else. One problem. One ask. Count the words.\n[34–44s] On screen: Founders reply at 0.57% vs C-level 0.42%\nVO: If you sell to founders, good news. They reply at 0.57%, more than C-level at 0.42%.\n[44–55s] On screen: Comment SHORT\nVO: Try it on your next ten emails. Comment SHORT and I'll send my first-email checklist. How many words is yours right now?",
+      "ctaOptions": [
+        {
+          "rung": "comment",
+          "text": "Comment SHORT for my first-email checklist."
+        },
+        {
+          "rung": "dm_keyword",
+          "text": "DM me SHORT with your first email and word count."
+        },
+        {
+          "rung": "save",
+          "text": "Save this and use it before your next send."
+        }
+      ],
+      "teases": null,
+      "claimIdsUsed": [
+        "c4",
+        "c9"
+      ]
+    }
+  ],
+  "community|hook,your_turn": [
+    {
+      "title": "Most replies come from the first email, not follow-ups",
+      "hooks": [
+        {
+          "approach": "data",
+          "text": "58% of cold email replies come from step one. Follow-ups bring the other 42%.",
+          "claimIds": [
+            "c1",
+            "c2"
+          ],
+          "ratings": {
+            "specificity": 5,
+            "curiosity": 3,
+            "clarity": 4
+          }
+        },
+        {
+          "approach": "story",
+          "text": "I used to spend more time writing follow-ups than the first email. Then I looked at where replies actually come from.",
+          "claimIds": [],
+          "ratings": {
+            "specificity": 2,
+            "curiosity": 3,
+            "clarity": 3
+          }
+        },
+        {
+          "approach": "contrarian",
+          "text": "The fortune is not in the follow-up. Most of it is in the first email.",
+          "claimIds": [
+            "c1"
+          ],
+          "ratings": {
+            "specificity": 2,
+            "curiosity": 3,
+            "clarity": 3
+          }
+        }
+      ],
+      "body": "Follow-ups are reminders. The first email does most of the work. The first email earns a 1.18% reply rate. The seventh earns 0.33%. First emails under 50 words do best, at 1.47%. So I now write step one first and keep it short. Next: why your reply rate might look better or worse than it is. Where do you spend your writing time, step one or the follow-ups?",
+      "ctaOptions": [
+        {
+          "rung": "reply",
+          "text": "Where do you spend your writing time, step one or the follow-ups?"
+        },
+        {
+          "rung": "comment",
+          "text": "How many words is your first email right now?"
+        }
+      ],
+      "teases": "Next: why your reply rate might look better or worse than it really is.",
+      "claimIdsUsed": [
+        "c1",
+        "c2",
+        "c3",
+        "c4"
+      ]
+    },
+    {
+      "title": "Which reply rate benchmark do you compare against?",
+      "hooks": [
+        {
+          "approach": "data",
+          "text": "Reply rate benchmarks: 3.43%, 0.74%, 0.45%. Same metric, very different numbers.",
+          "claimIds": [
+            "c5",
+            "c7",
+            "c6"
+          ],
+          "ratings": {
+            "specificity": 4,
+            "curiosity": 3,
+            "clarity": 4
+          }
+        },
+        {
+          "approach": "story",
+          "text": "Last time I said the first email does most of the work. Then I tried to check if mine was any good, and got stuck on the benchmark.",
+          "claimIds": [],
+          "ratings": {
+            "specificity": 2,
+            "curiosity": 3,
+            "clarity": 3
+          }
+        },
+        {
+          "approach": "contrarian",
+          "text": "Your reply rate is probably fine. The benchmark you picked is the problem.",
+          "claimIds": [
+            "c8"
+          ],
+          "ratings": {
+            "specificity": 2,
+            "curiosity": 3,
+            "clarity": 3
+          }
+        }
+      ],
+      "body": "Instantly says the average is 3.43%. Belkins says 0.45% per email sent. The median sender gets 0.74%. They are not like-for-like: an average, an average per email, a median. Teams pick whichever flatters them. Who you email matters too. Founders reply at 0.57%, C-level at 0.42%. Which benchmark do you use, and why?",
+      "ctaOptions": [
+        {
+          "rung": "reply",
+          "text": "Which benchmark do you use, and why?"
+        },
+        {
+          "rung": "comment",
+          "text": "Do you measure reply rate per email or per contact?"
+        }
+      ],
+      "teases": null,
+      "claimIdsUsed": [
+        "c5",
+        "c6",
+        "c7",
+        "c8",
+        "c9"
+      ]
+    }
+  ],
+  "reddit|test": [
+    {
+      "title": "Spend your effort on step one, keep it under 50 words",
+      "hooks": [
+        {
+          "approach": "data",
+          "text": "58% of cold email replies come from step one. Why do we spend so much time writing follow-ups?",
+          "claimIds": [
+            "c1"
+          ],
+          "ratings": {
+            "specificity": 4,
+            "curiosity": 3,
+            "clarity": 4
+          }
+        },
+        {
+          "approach": "story",
+          "text": "I used to write the first email fast and polish the follow-ups. I flipped that. How do you split your time?",
+          "claimIds": [],
+          "ratings": {
+            "specificity": 2,
+            "curiosity": 3,
+            "clarity": 3
+          }
+        },
+        {
+          "approach": "contrarian",
+          "text": "The fortune is not in the follow-up. For cold email, most of it is in the first line.",
+          "claimIds": [
+            "c1",
+            "c2"
+          ],
+          "ratings": {
+            "specificity": 2,
+            "curiosity": 2,
+            "clarity": 3
+          }
+        }
+      ],
+      "body": "Short version: put most of your writing time into email one, research the first line, and keep the whole thing under 50 words.\n\nWhy I think this holds up:\n\n- 58% of all replies come from step one of a campaign. Follow-ups bring the other 42%. They still matter, but they are the smaller share.\n- Reply rate drops as the sequence goes on. The first email earns 1.18%. The seventh earns 0.33%.\n- First emails under 50 words earn the highest reply rate, 1.47%.\n\nOne caveat. Benchmarks floating around are not like-for-like. Some are averages, some are averages per email sent, some are medians. So I don't treat any single number as gospel. The direction is what I care about: step one does the heavy lifting.\n\nWhat I'd try this week:\n\n1. Pick a small batch of prospects.\n2. For each one, spend the research time on a single first line. Something specific to them, not a compliment.\n3. Write the rest of the email around it. One problem, one question.\n4. Count the words. If it's over 50, cut until it isn't.\n5. Leave the follow-ups mostly as they are. Compare replies on step one.\n\nIf you sell to small companies or founders, this matters more. Founders and owners reply at 0.57%, more than C-level at 0.42%. Companies with 0-10 employees reply at 0.72% versus 0.22% at 10,000+. Those readers spot a template quickly.\n\nWhat does your first line usually look like, and how long does researching it take you?",
+      "ctaOptions": [
+        {
+          "rung": "reply",
+          "text": "Paste a first line you've used (anonymized) and say whether it got replies."
+        },
+        {
+          "rung": "reply",
+          "text": "How many words is your current first email? Over or under 50?"
+        },
+        {
+          "rung": "reply",
+          "text": "Do you spend more time on step one or on follow-ups? Curious how others split it."
+        }
+      ],
+      "teases": null,
+      "claimIdsUsed": [
+        "c1",
+        "c2",
+        "c3",
+        "c4",
+        "c8",
+        "c9",
+        "c10"
+      ]
+    }
+  ],
+  "instagram|twist": [
+    {
+      "title": "There is no single cold email reply benchmark",
+      "hooks": [
+        {
+          "approach": "data",
+          "text": "Cold email reply benchmarks range from 0.45% to 3.43%. Which one is yours?",
+          "claimIds": [
+            "c5",
+            "c6"
+          ],
+          "ratings": {
+            "specificity": 4,
+            "curiosity": 3,
+            "clarity": 4
+          }
+        },
+        {
+          "approach": "story",
+          "text": "I used to compare my reply rate to one benchmark. I picked the wrong one.",
+          "claimIds": [],
+          "ratings": {
+            "specificity": 2,
+            "curiosity": 3,
+            "clarity": 3
+          }
+        },
+        {
+          "approach": "contrarian",
+          "text": "\"Good\" cold email reply rate? There isn't one number. Stop chasing it.",
+          "claimIds": [
+            "c8"
+          ],
+          "ratings": {
+            "specificity": 2,
+            "curiosity": 3,
+            "clarity": 3
+          }
+        }
+      ],
+      "body": "Founders ask me what a good reply rate is. The honest answer: it depends which benchmark you read, and they measure different things. An average, an average per email sent, and a median are not the same. Pick the one that matches how you count. Then compare against your own last campaign, not someone's headline. Save this before your next sequence review. Or DM me BENCHMARK and I'll tell you which number fits how you measure. Which benchmark have you been using?",
+      "ctaOptions": [
+        {
+          "rung": "save",
+          "text": "Save this for your next campaign review."
+        },
+        {
+          "rung": "dm_keyword",
+          "text": "DM BENCHMARK and I'll tell you which number fits how you measure."
+        },
+        {
+          "rung": "comment",
+          "text": "Comment the reply rate you've been measuring against."
+        }
+      ],
+      "teases": null,
+      "claimIdsUsed": [
+        "c5",
+        "c6",
+        "c7",
+        "c8"
+      ],
+      "slides": [
+        "Cold email reply benchmarks range from 0.45% to 3.43%. Which one is yours?",
+        "Myth: there's one 'good' reply rate you should hit.",
+        "Instantly: 3.43% average. Top performers above 10%.",
+        "Belkins: 0.45% average across 2025 campaigns, per email sent.",
+        "Median sender: 0.74%.",
+        "Contrast: an average, an average per email sent, and a median. Not like-for-like.",
+        "Mistake: comparing your number to a benchmark that counts differently.",
+        "Match the method. Then beat your own last campaign. Which number have you used?"
+      ]
+    }
+  ]
+}

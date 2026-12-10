@@ -13,7 +13,8 @@ import { platformRule } from "@/lib/engine/checks";
 const FIX = path.join(__dirname, "..", "fixtures", "sample");
 const source = fs.readFileSync(path.join(FIX, "digest.txt"), "utf8");
 const extract: ExtractResult = JSON.parse(fs.readFileSync(path.join(FIX, "extract.json"), "utf8"));
-const drafts: Record<string, ChapterDraft[]> = JSON.parse(fs.readFileSync(path.join(FIX, "drafts.json"), "utf8"));
+const DRAFT_FILE = process.env.DRAFTS ?? "drafts.json";
+const drafts: Record<string, ChapterDraft[]> = JSON.parse(fs.readFileSync(path.join(FIX, DRAFT_FILE), "utf8"));
 
 function campaign(ex = extract, useFixture = true): Campaign {
   const c: Campaign = {
