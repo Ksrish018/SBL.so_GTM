@@ -14,6 +14,8 @@ export default function Results({ params }: { params: Promise<{ id: string }> })
   const { c, setC, missing } = useCampaign(id);
   const [busy, setBusy] = useState<string | null>(null);
   const [sent, setSent] = useState<Record<string, boolean>>({});
+  const [slack, setSlack] = useState<{ on: boolean; msg: string }>({ on: false, msg: "" });
+  useEffect(() => { fetch("/api/config").then((r) => r.json()).then((x) => setSlack((s) => ({ ...s, on: !!x.slack }))).catch(() => {}); }, []);
 
   const live = c?.chapters.filter((x) => x.approvedAt) ?? [];
   useEffect(() => {
@@ -86,11 +88,7 @@ export default function Results({ params }: { params: Promise<{ id: string }> })
 
       <div className="mt-5 rounded-[14px] bg-dark text-white p-5 md:p-6">
         <div className="flex items-center gap-2"><span className="label !text-slate-300">In plain words</span><span className="pill bg-white/10 text-amber-200">Sample data</span></div>
-        <p className="mt-2 text-[16px] leading-relaxed text-slate-100">
-          {CHANNELS[best.ch.channel].display} Ch {best.ch.n} ({ROLE_LABEL[best.ch.role]}) is the standout at {(best.x.engagementRate * 100).toFixed(1)}% engagement, {(best.x.engagementRate / CHANNELS[best.ch.channel].benchmarkEngagementRate).toFixed(1)}× its benchmark.
-          {" "}{topLead && `${CHANNELS[topLead.ch].display} brings the most leads (${topLead.leads} of ${tot.leads}).`}
-          {" "}{zeroLead && `${CHANNELS[zeroLead.ch].display} reached ${n(zeroLead.reach)} people but brought no leads, so keep it for awareness.`}
-        </p>
+        <p className="mt-2 text-[16px] leading-relaxed text-slate-100">{c.plainWords || "Reading the numbers…"}</p>
       </div>
 
       <div className="grid xl:grid-cols-[1.1fr_1fr] gap-5 mt-5">
@@ -131,9 +129,10 @@ export default function Results({ params }: { params: Promise<{ id: string }> })
       </div>
 
       <section className="mt-6">
-        <h2 className="text-[18px] font-semibold">Your next move</h2>
+        <div className="flex flex-wrap justify-between items-center gap-2"><h2 className="text-[18px] font-semibold">Your next move</h2>
+          {slack.on && <button className="btn btn-ghost !min-h-[34px] !text-[13px]" onClick={async () => { try { setC(await api<Campaign>("/api/notify", { campaignId: c.id }, c.id), false); setSlack({ ...slack, msg: "Sent to Slack" }); } catch (e) { setSlack({ ...slack, msg: (e as Error).message }); } }}>{slack.msg || (c.slackSentAt ? "✓ Sent to Slack" : "Send top card to Slack")}</button>}</div>
         <div className="grid md:grid-cols-3 gap-4 mt-3">
-          {(c.recommendations ?? []).map((r) => (
+          {(c.recommendations ?? []).filter((r) => r.ruleId !== "A5").map((r) => (
             <div key={r.id} className="card p-5 flex flex-col">
               <span className={`pill self-start ${CARD_STYLE[r.cardType]}`}>{r.cardType}</span>
               <h3 className="font-semibold text-[15.5px] mt-3">{r.title}</h3>
@@ -184,7 +183,9 @@ export default function Results({ params }: { params: Promise<{ id: string }> })
                 <textarea id="reply" defaultValue={cm.reply} rows={3} className="mt-1.5 w-full rounded-lg border border-line2 p-2.5 text-[13.5px]" />
                 <div className="flex gap-2 mt-2">
                   <button className="btn btn-primary !min-h-[36px]" onClick={() => setSent({ ...sent, [cm.chapterId]: true })}>{sent[cm.chapterId] ? "✓ Sent (sim)" : "Edit and send"}</button>
-                  <Link href={`/plan/${c.id}`} className="btn btn-ghost !min-h-[36px]">Make it a chapter</Link>
+                  {c.recommendations?.find((r) => r.id === `comment_${cm.chapterId}`)?.status === "added"
+                    ? <Link href={`/plan/${c.id}`} className="btn !min-h-[36px] bg-ok-bg text-ok">✓ Chapter added · view</Link>
+                    : <button className="btn btn-ghost !min-h-[36px]" disabled={!!busy} onClick={() => add(`comment_${cm.chapterId}`)}>{busy === `comment_${cm.chapterId}` ? "Writing…" : "Make it a chapter"}</button>}
                 </div>
               </div>
             );

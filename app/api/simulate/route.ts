@@ -1,18 +1,21 @@
 import { NextResponse } from "next/server";
-import { getCampaign, saveCampaign } from "@/lib/store";
+import { loadCampaign, saveCampaign } from "@/lib/store";
 import { simulate, simulateComments, simulateEngagers } from "@/lib/engine/simulate";
 import { advise } from "@/lib/engine/advise";
+import { wordResults } from "@/lib/wording";
 
-/** Seeded sample metrics (simulated=true) + advisor run. Only approved chapters are "published" (E3). */
+/** Seeded sample metrics (simulated=true) + advisor run + wording. Only approved chapters are "published" (E3). */
 export async function POST(req: Request) {
   const { campaignId } = await req.json();
-  const c = getCampaign(campaignId);
+  const c = await loadCampaign(campaignId);
   if (!c) return NextResponse.json({ error: "not found" }, { status: 404 });
   c.metrics = simulate(c);
   const prevAdded = new Set((c.recommendations ?? []).filter((r) => r.status === "added").map((r) => r.id));
-  c.recommendations = advise(c, c.metrics).map((r) => (prevAdded.has(r.id) ? { ...r, status: "added" as const } : r));
+  const keepA5 = (c.recommendations ?? []).filter((r) => r.ruleId === "A5");
+  c.recommendations = [...advise(c, c.metrics).map((r) => (prevAdded.has(r.id) ? { ...r, status: "added" as const } : r)), ...keepA5];
   c.engagers = simulateEngagers(c, c.metrics).map((e) => ({ ...e, status: c.engagers?.find((x) => x.id === e.id)?.status ?? e.status }));
   c.comments = simulateComments(c, c.metrics);
+  await wordResults(c);
   saveCampaign(c);
   return NextResponse.json(c);
 }

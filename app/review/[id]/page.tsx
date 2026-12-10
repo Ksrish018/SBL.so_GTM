@@ -6,6 +6,8 @@ import type { Campaign } from "@/lib/types";
 import { CHANNELS, ROLE_LABEL } from "@/lib/engine/channels";
 import { fmtDate } from "@/lib/engine/arc";
 import { ChannelTag, Loading, Missing, StatusChip } from "@/components/ui";
+import Calendar from "@/components/Calendar";
+import { finalize } from "@/lib/engine/plan";
 
 const DOMAIN = process.env.NEXT_PUBLIC_SHORTLINK_DOMAIN ?? "sbl.so/r";
 
@@ -22,6 +24,15 @@ export default function Review({ params }: { params: Promise<{ id: string }> }) 
   const ready = chapters.filter((x) => x.status === "ready");
   const flagged = chapters.flatMap((x) => x.checks.filter((k) => !k.pass).map((k) => ({ ch: x, k }))).slice(0, 3);
   const dates = chapters.map((x) => x.scheduledAt);
+
+  function move(chId: string, day: string): string | null {
+    const ch = c!.chapters.find((x) => x.id === chId)!;
+    if (c!.chapters.some((x) => x.id !== chId && x.channel === ch.channel && x.scheduledAt.startsWith(day))) return `${CHANNELS[ch.channel].display} already has a post that day (max 1 per channel per day).`;
+    const moved = finalize({ ...ch, scheduledAt: day + ch.scheduledAt.slice(10) }, c!, true);
+    setC({ ...c!, chapters: c!.chapters.map((x) => (x.id === chId ? moved : x)) });
+    const t = moved.checks.find((k) => k.id === "timing");
+    return t && !t.pass ? t.detail : null;
+  }
 
   async function approve(ids: string[], override = false) {
     setBusy(true);
@@ -41,7 +52,7 @@ export default function Review({ params }: { params: Promise<{ id: string }> }) 
           <p className="text-body2 mt-1">{chapters.length} posts · {enabled.size} platforms · {dates.length ? `${fmtDate(dates[0].slice(0, 10))} – ${fmtDate(dates[dates.length - 1].slice(0, 10))}` : ""}. Nothing goes out until it's approved.</p>
         </div>
         <div className="flex gap-2">
-          <button className="btn btn-ghost" onClick={() => { navigator.clipboard?.writeText(location.href); setNote("Review link copied (read-only sharing comes later)."); }}>Share review link</button>
+          <button className="btn btn-ghost" onClick={() => { const u = `${location.origin}/share/${c.id}`; navigator.clipboard?.writeText(u); setNote(`Read-only review link copied: ${u}`); }}>Share review link</button>
           <button className="btn btn-primary" disabled={!ready.length || busy} onClick={() => approve(ready.map((x) => x.id))}>Approve all {ready.length} ready posts</button>
         </div>
       </header>
@@ -97,6 +108,11 @@ export default function Review({ params }: { params: Promise<{ id: string }> }) 
           </div>
         </aside>
       </div>
+
+      <section className="card p-5 mt-5">
+        <div className="flex justify-between items-baseline"><h2 className="text-[18px] font-semibold">Publishing calendar</h2><span className="text-[12.5px] text-muted">3 weeks · holidays kept free · B2B posts on working days</span></div>
+        <div className="mt-4"><Calendar chapters={chapters} start={c.createdAt.slice(0, 10)} onMove={move} /></div>
+      </section>
     </div>
   );
 }

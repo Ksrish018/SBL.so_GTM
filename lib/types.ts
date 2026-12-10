@@ -71,4 +71,5 @@ export interface Campaign {
   metrics?: Metric[]; recommendations?: Recommendation[]; engagers?: Engager[]; comments?: CommentSample[];
   realClicks: Record<string, number>;
   aiMode: "live" | "fixture" | "template";
+  plainWords?: string; slackSentAt?: string;
 }

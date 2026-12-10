@@ -1,10 +1,10 @@
 import { NextResponse } from "next/server";
-import { getCampaign, saveCampaign } from "@/lib/store";
+import { loadCampaign, saveCampaign } from "@/lib/store";
 
 /** Approves only chapters whose checks all pass (status ready). Needs-review chapters are rejected unless `override` is set for a single chapter the user reviewed. */
 export async function POST(req: Request) {
   const { campaignId, chapterIds, override } = await req.json();
-  const c = getCampaign(campaignId);
+  const c = (await loadCampaign(campaignId));
   if (!c) return NextResponse.json({ error: "not found" }, { status: 404 });
   const rejected: string[] = [];
   for (const ch of c.chapters) {

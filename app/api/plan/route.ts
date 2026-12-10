@@ -1,13 +1,13 @@
 import { NextResponse } from "next/server";
 import { buildPlan } from "@/lib/build";
-import { getCampaign, saveCampaign } from "@/lib/store";
+import { loadCampaign, saveCampaign } from "@/lib/store";
 import type { Campaign } from "@/lib/types";
 
 export const maxDuration = 60;
 
 export async function POST(req: Request) {
   const { campaignId, campaign, forceLive, saveFixture } = await req.json();
-  const c: Campaign | null = getCampaign(campaignId) ?? campaign ?? null;
+  const c: Campaign | null = (await loadCampaign(campaignId)) ?? campaign ?? null;
   if (!c) return NextResponse.json({ error: "Campaign not found" }, { status: 404 });
   const t = Date.now();
   await buildPlan(c, { forceLive, saveFixture });

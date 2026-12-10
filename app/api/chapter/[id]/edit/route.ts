@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
-import { getCampaign, saveCampaign } from "@/lib/store";
+import { loadCampaign, saveCampaign } from "@/lib/store";
 import { finalize } from "@/lib/engine/plan";
 import { callJSON, MODEL_WRITE } from "@/lib/ai/gemini";
 import { SYSTEM_GUARD } from "@/lib/ai/prompts";
@@ -26,7 +26,7 @@ function codeEdit(type: string, body: string) {
 export async function POST(req: Request, { params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   const { campaignId, type, hookIndex } = await req.json();
-  const c = getCampaign(campaignId);
+  const c = (await loadCampaign(campaignId));
   if (!c) return NextResponse.json({ error: "not found" }, { status: 404 });
   const ch = c.chapters.find((x) => x.id === id);
   if (!ch) return NextResponse.json({ error: "chapter not found" }, { status: 404 });

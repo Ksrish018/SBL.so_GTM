@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { extract, newCampaign, SAMPLE_TEXT, voiceFrom } from "@/lib/build";
 import { saveCampaign } from "@/lib/store";
 import type { Goal } from "@/lib/types";
+import { scrapeUrl } from "@/lib/integrations/firecrawl";
 
 export const maxDuration = 60;
 
@@ -22,8 +23,12 @@ export async function POST(req: Request) {
 
   const goal = (body.goal as Goal) || "leads";
   const sample = body.sample === "true" || (body.sample as unknown) === true;
-  let text = body.text ?? "", pages: number | undefined, kind: "paste" | "pdf" | "sample" = "paste", label = "Pasted text", filename: string | undefined;
+  let text = body.text ?? "", pages: number | undefined, kind: "paste" | "pdf" | "sample" | "url" = "paste", label = "Pasted text", filename: string | undefined;
   if (sample) { text = SAMPLE_TEXT(); kind = "sample"; label = "Sample · demo digest of public reports"; pages = 4; }
+  else if (body.url) {
+    try { const r = await scrapeUrl(body.url); text = r.text; kind = "url"; label = `Blog · ${new URL(body.url).hostname}`; filename = body.url; }
+    catch (e) { return NextResponse.json({ error: (e as Error).message }, { status: 400 }); }
+  }
   else if (file) {
     const f = file as File; filename = f.name;
     if (f.name.toLowerCase().endsWith(".pdf")) { const r = await pdfText(await f.arrayBuffer()); text = r.text; pages = r.pages; kind = "pdf"; label = `PDF · ${f.name}`; }

@@ -1,8 +1,8 @@
 import { NextResponse } from "next/server";
-import { getCampaign, saveCampaign } from "@/lib/store";
+import { loadCampaign, saveCampaign } from "@/lib/store";
 
 export async function GET(_: Request, { params }: { params: Promise<{ id: string }> }) {
-  const c = getCampaign((await params).id);
+  const c = await loadCampaign((await params).id);
   return c ? NextResponse.json(c) : NextResponse.json({ error: "not found" }, { status: 404 });
 }
 /** Re-seed / sync from the client's copy (in-memory store may have restarted). */

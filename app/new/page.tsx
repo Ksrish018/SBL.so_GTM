@@ -1,5 +1,5 @@
 "use client";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { api, cacheCampaign } from "@/lib/client";
 import type { Campaign, Goal } from "@/lib/types";
@@ -35,6 +35,9 @@ export default function NewContent() {
   const [busy, setBusy] = useState(false);
   const [stage, setStage] = useState(0);
   const [err, setErr] = useState("");
+  const [url, setUrl] = useState("");
+  const [cfg, setCfg] = useState<{ firecrawl?: boolean; gemini?: boolean; supabase?: boolean; slack?: boolean }>({});
+  useEffect(() => { fetch("/api/config").then((r) => r.json()).then(setCfg).catch(() => {}); }, []);
   const timer = useRef<ReturnType<typeof setInterval> | null>(null);
 
   async function build(sample = false) {
@@ -43,7 +46,7 @@ export default function NewContent() {
     try {
       const brand = JSON.stringify({ name: brandName, tone, banned: banned.split(",").map((s) => s.trim()).filter(Boolean) });
       let c: Campaign;
-      const fields = { goal, audience: sample ? "" : audience, brand, pastPosts, storyLines: story };
+      const fields = { goal, audience: sample ? "" : audience, brand, pastPosts, storyLines: story, ...(tab === "url" && !sample ? { url } : {}) };
       if (!sample && tab === "file" && file) {
         const fd = new FormData(); fd.append("file", file); Object.entries(fields).forEach(([k, v]) => fd.append(k, v));
         const r = await fetch("/api/extract", { method: "POST", body: fd });
@@ -57,7 +60,7 @@ export default function NewContent() {
     finally { if (timer.current) clearInterval(timer.current); }
   }
 
-  const canBuild = (tab === "paste" && text.trim().length > 40) || (tab === "file" && !!file);
+  const canBuild = (tab === "paste" && text.trim().length > 40) || (tab === "file" && !!file) || (tab === "url" && !!cfg.firecrawl && /^https?:\/\/\S+\.\S+/.test(url));
 
   return (
     <div className="fade-up">
@@ -72,7 +75,7 @@ export default function NewContent() {
             {TABS.map((t) => (
               <button key={t.id} role="tab" aria-selected={tab === t.id} onClick={() => setTab(t.id)}
                 className={`px-3 py-1.5 rounded-lg text-[13.5px] font-medium ${tab === t.id ? "bg-pale text-primary" : "text-body2 hover:bg-soft"}`}>
-                {t.label}{!t.ready && <span className="ml-1.5 text-[10.5px] text-muted">soon</span>}
+                {t.label}{!(t.ready || (t.id === "url" && cfg.firecrawl)) && <span className="ml-1.5 text-[10.5px] text-muted">soon</span>}
               </button>
             ))}
           </div>
@@ -94,7 +97,15 @@ export default function NewContent() {
               {file && <span className="pill bg-ok-bg text-ok mt-2">✓ {file.name} · read on build</span>}
             </label>
           )}
-          {["url", "yt", "voice"].includes(tab) && (
+          {tab === "url" && cfg.firecrawl && (
+            <div className="mt-4">
+              <label htmlFor="url" className="label">Blog or article link</label>
+              <input id="url" type="url" value={url} onChange={(e) => setUrl(e.target.value)} placeholder="https://yourblog.com/post"
+                className="mt-2 w-full rounded-xl border border-line2 bg-soft px-4 py-3 text-[14px] focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary/30" />
+              <p className="text-[12px] text-muted mt-1.5">We read the main text of the page with Firecrawl. Paywalled or login pages won&apos;t work.</p>
+            </div>
+          )}
+          {((tab === "url" && !cfg.firecrawl) || tab === "yt" || tab === "voice") && (
             <div className="mt-4 rounded-xl bg-soft border border-line p-8 text-center">
               <div className="font-semibold text-heading">Coming soon</div>
               <p className="text-[13.5px] text-muted mt-1">{tab === "url" ? "Blog links read through Firecrawl once a key is added. For now, paste the article text." : "Use Paste text or Upload file for now."}</p>

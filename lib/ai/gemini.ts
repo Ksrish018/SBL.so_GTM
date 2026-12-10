@@ -29,7 +29,10 @@ export async function callJSON<T>(opts: { model: string; system: string; prompt:
       const res = await withTimeout(ai().models.generateContent({
         model: opts.model,
         contents: opts.prompt + repairNote,
-        config: { systemInstruction: opts.system, responseMimeType: "application/json", responseJsonSchema: jsonSchema(opts.schema), temperature: 0.7 },
+        config: { systemInstruction: opts.system, responseMimeType: "application/json", responseJsonSchema: jsonSchema(opts.schema), temperature: 0.7,
+          // Thinking budget 0 cuts latency ~3× (20 s → 7 s per call); raise GEMINI_THINKING_BUDGET for more careful drafts.
+          // Lite models reject budget 0 and already think little, so they keep their default.
+          ...(/lite/.test(opts.model) ? {} : { thinkingConfig: { thinkingBudget: Number(process.env.GEMINI_THINKING_BUDGET ?? 0) } }) },
       }), opts.timeoutMs ?? 30000);
       usage.calls++; usage.inTokens += res.usageMetadata?.promptTokenCount ?? 0; usage.outTokens += res.usageMetadata?.candidatesTokenCount ?? 0;
       console.log(`[gemini] ${opts.label} ok (${opts.model}) in=${res.usageMetadata?.promptTokenCount} out=${res.usageMetadata?.candidatesTokenCount}`);

@@ -1,21 +1,56 @@
 import type { Campaign } from "./types";
+import { dbClick, dbLink, dbLoad, dbSave, dbSaveLinks } from "./integrations/supabase";
 
 /**
- * In-memory store (default). Survives hot reload via globalThis. Clients also keep a localStorage copy and
- * re-seed the server with PUT /api/campaign/:id if the server restarted. Supabase is used only when its env vars are set
- * (see supabase/schema.sql); not wired for the demo build.
+ * Store: in-memory first (fast, survives hot reload via globalThis), with write-through to Supabase when its env vars
+ * are present. On a memory miss (server restart, another serverless instance) we load from Supabase. Clients also keep a
+ * localStorage copy and re-seed with PUT /api/campaign/:id as a last resort.
  */
-const g = globalThis as unknown as { __storyline?: Map<string, Campaign>; __links?: Map<string, { campaignId: string; chapterId: string; target: string }> };
+type Link = { campaignId: string; chapterId: string; target: string };
+const g = globalThis as unknown as { __storyline?: Map<string, Campaign>; __links?: Map<string, Link> };
 const db: Map<string, Campaign> = (g.__storyline ??= new Map());
-export const links: Map<string, { campaignId: string; chapterId: string; target: string }> = (g.__links ??= new Map());
+export const links: Map<string, Link> = (g.__links ??= new Map());
 
 export const getCampaign = (id: string) => db.get(id) ?? null;
+
+export async function loadCampaign(id: string): Promise<Campaign | null> {
+  const mem = db.get(id);
+  if (mem) return mem;
+  const remote = await dbLoad(id);
+  if (remote) { db.set(id, remote); registerLinks(remote); }
+  return remote;
+}
+
+function registerLinks(c: Campaign) {
+  const rows: { code: string; campaign_id: string; chapter_id: string; target_url: string }[] = [];
+  for (const ch of c.chapters) if (ch.linkCode) {
+    const l = { campaignId: c.id, chapterId: ch.id, target: targetUrl(c, ch.id, ch.linkCode, ch.channel) };
+    // Bare code (li-2) points at the latest campaign for the demo; the suffixed code is unique per campaign.
+    links.set(ch.linkCode, l); links.set(`${ch.linkCode}-${c.id.slice(-4)}`, l);
+    rows.push({ code: `${ch.linkCode}-${c.id.slice(-4)}`, campaign_id: c.id, chapter_id: ch.id, target_url: l.target });
+    rows.push({ code: ch.linkCode, campaign_id: c.id, chapter_id: ch.id, target_url: l.target });
+  }
+  return rows;
+}
+
 export function saveCampaign(c: Campaign) {
   db.set(c.id, c);
-  for (const ch of c.chapters) if (ch.linkCode) links.set(ch.linkCode + ":" + c.id.slice(-4), { campaignId: c.id, chapterId: ch.id, target: targetUrl(c, ch.id, ch.linkCode, ch.channel) });
-  // Also register the bare code for the most recent campaign so /r/li-2 works in the demo.
-  for (const ch of c.chapters) if (ch.linkCode) links.set(ch.linkCode, { campaignId: c.id, chapterId: ch.id, target: targetUrl(c, ch.id, ch.linkCode, ch.channel) });
+  const rows = registerLinks(c);
+  void dbSave(c).then(() => dbSaveLinks(rows)).catch(() => {});
   return c;
+}
+
+export async function resolveLink(code: string): Promise<Link | null> {
+  const mem = links.get(code);
+  if (mem) return mem;
+  const r = await dbLink(code);
+  return r ? { campaignId: r.campaign_id, chapterId: r.chapter_id, target: r.target_url } : null;
+}
+
+export async function logClick(campaignId: string, chapterId: string) {
+  const c = await loadCampaign(campaignId);
+  if (c) { c.realClicks[chapterId] = (c.realClicks[chapterId] ?? 0) + 1; saveCampaign(c); }
+  await dbClick(campaignId, chapterId);
 }
 
 export function targetUrl(c: Campaign, chapterId: string, code: string, channel: string) {

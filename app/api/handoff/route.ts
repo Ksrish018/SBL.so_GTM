@@ -1,10 +1,10 @@
 import { NextResponse } from "next/server";
-import { getCampaign, saveCampaign } from "@/lib/store";
+import { loadCampaign, saveCampaign } from "@/lib/store";
 
 /** Simulated SBL hand-off (shape of the SBL webhook). Human approves by clicking. Engager details never go to the model. */
 export async function POST(req: Request) {
   const { campaignId, engagerIds } = await req.json();
-  const c = getCampaign(campaignId);
+  const c = (await loadCampaign(campaignId));
   if (!c) return NextResponse.json({ error: "not found" }, { status: 404 });
   c.engagers = (c.engagers ?? []).map((e) => (engagerIds.includes(e.id) ? { ...e, status: "queued_sim" as const } : e));
   saveCampaign(c);
