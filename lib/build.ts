@@ -57,7 +57,7 @@ async function rateHooks(drafts: { key: string; channel: ChannelId; hooks: Hook[
 type DraftFixture = Record<string, ChapterDraft[]>;
 
 export async function buildPlan(c: Campaign, opts: { forceLive?: boolean; saveFixture?: boolean } = {}): Promise<Campaign> {
-  c.channelPlans = spread(c.extract, c.audience, c.goal, c.channelPlans);
+  c.channelPlans = spread(c.extract, c.audience, c.goal, c.channelPlans, c.pastResults);
   const slots = planSlots(c);
   const byChannel = new Map<ChannelId, Slot[]>();
   for (const s of slots) byChannel.set(s.channel, [...(byChannel.get(s.channel) ?? []), s]);

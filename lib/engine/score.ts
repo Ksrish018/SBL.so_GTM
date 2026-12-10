@@ -48,8 +48,10 @@ export function proofRating(body: string, claimIdsUsed: string[], claims: Claim[
   return { rating: clamp(Math.round(1 + 4 * share)), reason: `${ok}/${factual.length} factual sentences traced` };
 }
 
-export function scoreCandidates(c: Chapter, claims: Claim[], goal: Goal, voice: VoiceProfile, pastRating = 3): Candidate[] {
-  const w = CHANNELS[c.channel].postWeights;
+export type PostWeights = ChannelSpecWeights;
+type ChannelSpecWeights = { hook: number; format: number; cta: number; proof: number; rules: number; past: number };
+export function scoreCandidates(c: Chapter, claims: Claim[], goal: Goal, voice: VoiceProfile, pastRating = 3, weights?: ChannelSpecWeights): Candidate[] {
+  const w = weights ?? CHANNELS[c.channel].postWeights;
   const fmt = formatRating(c);
   const proof = proofRating(c.body, c.claimIdsUsed, claims);
   const out: Candidate[] = [];
@@ -64,7 +66,7 @@ export function scoreCandidates(c: Chapter, claims: Claim[], goal: Goal, voice: 
         { key: "cta", label: "CTA", rating: cr.rating, weight: w.cta, reason: cr.reason },
         { key: "proof", label: "Proof", rating: proof.rating, weight: w.proof, reason: proof.reason },
         { key: "rules", label: "Rules", rating: ruleFail ? 2 : 5, weight: w.rules, reason: ruleFail ?? "platform rules pass" },
-        { key: "past", label: "Past", rating: pastRating, weight: w.past, reason: pastRating === 3 ? "cold start" : "from past results" },
+        { key: "past", label: "Past", rating: pastRating, weight: w.past, reason: pastRating === 3 ? "cold start" : `learned from measured results (${pastRating}/5)` },
       ];
       out.push({ hook: hi, cta: ci, factors, ruleFail, score: round2(factors.reduce((s, f) => s + f.rating * f.weight, 0) / 100) });
     });

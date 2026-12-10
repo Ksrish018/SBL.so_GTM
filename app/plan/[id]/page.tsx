@@ -9,6 +9,7 @@ import { fmtDate } from "@/lib/engine/arc";
 import { scoreWords, bestForHook } from "@/lib/engine/score";
 import { ChannelTag, FitChip, Loading, Missing, StatusChip } from "@/components/ui";
 import PostPreview from "@/components/PostPreview";
+import WeightsDrawer from "@/components/WeightsDrawer";
 
 const ARC = ["Hook", "Reveal", "Twist", "Test", "Your turn", "Payoff"];
 const ANGLE_ICON: Record<string, string> = { surprising: "⚡", myth: "◐", mistake: "⚠", howto: "✓", story: "✎" };
@@ -19,6 +20,7 @@ export default function StoryPlan({ params }: { params: Promise<{ id: string }> 
   const [sel, setSel] = useState<string | null>(null);
   const [showAll, setShowAll] = useState(false);
   const [editing, setEditing] = useState<string | null>(null);
+  const [weights, setWeights] = useState(false);
 
   const lanes = useMemo(() => (c ? c.channelPlans.map((p) => ({ p, chapters: c.chapters.filter((x) => x.channel === p.channel).sort((a, b) => a.n - b.n) })) : []), [c]);
   if (missing) return <Missing />;
@@ -55,7 +57,10 @@ export default function StoryPlan({ params }: { params: Promise<{ id: string }> 
             <span className="pill bg-soft border border-line text-muted" title="How the drafts were written">{c.aiMode === "live" ? "✦ Written live by Gemini" : c.aiMode === "fixture" ? "✦ Demo fixture (Gemini output, cached)" : "Template drafts (no AI)"}</span>
           </div>
         </div>
-        <Link href={`/review/${c.id}`} className="btn btn-primary">Send to review →</Link>
+        <div className="flex gap-2">
+          <button className="btn btn-ghost" onClick={() => setWeights(true)}><span aria-hidden>⚙</span> Scoring weights{c.weightOverrides && " (edited)"}</button>
+          <Link href={`/review/${c.id}`} className="btn btn-primary">Send to review →</Link>
+        </div>
       </header>
 
       {/* A. What we found */}
@@ -128,6 +133,7 @@ export default function StoryPlan({ params }: { params: Promise<{ id: string }> 
           </div>
         </section>
 
+        {weights && <WeightsDrawer c={c} onApply={(n) => setC(n)} onClose={() => setWeights(false)} />}
         {selected && <SidePanel c={c} ch={selected} onHook={pickHook} onCta={pickCta} onEdit={quickEdit} editing={editing} />}
       </div>
     </div>

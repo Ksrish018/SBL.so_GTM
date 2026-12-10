@@ -6,6 +6,7 @@ import { recommend, scoreCandidates } from "./score";
 import { buildSuggestions } from "./suggest";
 import { isB2B } from "./spread";
 import { uid } from "./text";
+import { pastForPost } from "./learn";
 
 export interface Slot { channel: ChannelId; n: number; role: ChapterRole; angle: Angle; scheduledAt: string; last: boolean }
 
@@ -28,10 +29,11 @@ export function planSlots(c: Pick<Campaign, "channelPlans" | "extract" | "create
 }
 
 /** Score, pick, check and suggest. Pure code, runs anywhere (also client-side on hook change). */
-export function finalize(ch: Chapter, camp: Pick<Campaign, "extract" | "goal" | "voice" | "brand" | "audience">, keepSelection = false): Chapter {
+export function finalize(ch: Chapter, camp: Pick<Campaign, "extract" | "goal" | "voice" | "brand" | "audience"> & { pastResults?: Campaign["pastResults"]; weightOverrides?: Campaign["weightOverrides"] }, keepSelection = false): Chapter {
   const claims = camp.extract.claims;
   const usesFictional = ch.claimIdsUsed.some((id) => claims.find((c) => c.id === id)?.fictional);
-  const cands = scoreCandidates({ ...ch, usesFictional }, claims, camp.goal, camp.voice);
+  const angleType = camp.extract.angles.find((a) => a.id === ch.angleId)?.type;
+  const cands = scoreCandidates({ ...ch, usesFictional }, claims, camp.goal, camp.voice, pastForPost(camp.pastResults, ch.channel, angleType), camp.weightOverrides?.[ch.channel]);
   const { rec, variantB } = recommend(cands);
   const selectedHook = keepSelection ? ch.selectedHook : rec.hook;
   const pick = keepSelection

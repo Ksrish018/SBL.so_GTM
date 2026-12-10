@@ -65,11 +65,15 @@ export interface CommentSample { chapterId: string; count: number; keywords: num
 
 export interface Campaign {
   id: string; createdAt: string; goal: Goal; audience: string; brand: Brand; voice: VoiceProfile;
-  source: { kind: "paste" | "pdf" | "sample" | "url"; label: string; text: string; pages?: number; filename?: string };
+  source: { kind: "paste" | "pdf" | "sample" | "url" | "youtube" | "audio" | "docx"; label: string; text: string; pages?: number; filename?: string };
   extract: ExtractResult; storyLines?: string;
   channelPlans: ChannelPlan[]; chapters: Chapter[];
   metrics?: Metric[]; recommendations?: Recommendation[]; engagers?: Engager[]; comments?: CommentSample[];
   realClicks: Record<string, number>;
   aiMode: "live" | "fixture" | "template";
   plainWords?: string; slackSentAt?: string;
+  /** Learning loop: measured results per "<channel>" and "<channel>|<angleType>" (PRD §7.10). */
+  pastResults?: Record<string, { n: number; observed: number }>;
+  /** Debug drawer: per-channel post-score weights (each row must sum to 100). */
+  weightOverrides?: Partial<Record<ChannelId, { hook: number; format: number; cta: number; proof: number; rules: number; past: number }>>;
 }

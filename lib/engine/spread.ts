@@ -61,7 +61,7 @@ export function rateChannel(
     { key: "safety", label: "Platform safety", rating: spec.base.safety, weight: w.safety,
       reason: spec.base.safety >= 4 ? "low rule risk" : "strict rules on self-promotion" },
     { key: "past", label: "Past results", rating: pastR, weight: w.past,
-      reason: past?.n ? `${past.n} past posts` : "no history yet (cold start = 3)" },
+      reason: past?.n ? `${past.n} measured post${past.n > 1 ? "s" : ""}, avg ${past.observed.toFixed(1)}/5 (blended with prior 3)` : "no history yet (cold start = 3)" },
   ];
 }
 
@@ -69,10 +69,10 @@ export const weighted = (fs: Factor[]) => round2(fs.reduce((s, f) => s + f.ratin
 
 export function spread(
   ex: Pick<ExtractResult, "angles" | "claims" | "hasVisuals">, audience: string, goal: Goal,
-  prev?: ChannelPlan[],
+  prev?: ChannelPlan[], past?: Record<string, { n: number; observed: number }>,
 ): ChannelPlan[] {
   const plans = CHANNEL_IDS.map((ch) => {
-    const factors = rateChannel(ch, ex, audience, goal);
+    const factors = rateChannel(ch, ex, audience, goal, past?.[ch]);
     const score = weighted(factors);
     const label = fitLabel(score);
     const top = [...factors].sort((a, b) => b.rating * b.weight - a.rating * a.weight).slice(0, 2);

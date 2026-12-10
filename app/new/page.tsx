@@ -8,8 +8,8 @@ const TABS = [
   { id: "paste", label: "Paste text", ready: true },
   { id: "file", label: "Upload file", ready: true },
   { id: "url", label: "Blog link", ready: false },
-  { id: "yt", label: "YouTube link", ready: false },
-  { id: "voice", label: "Voice note", ready: false },
+  { id: "yt", label: "YouTube link", ready: true },
+  { id: "voice", label: "Voice note", ready: true },
 ] as const;
 const GOALS: { id: Goal; label: string; hint: string }[] = [
   { id: "awareness", label: "Awareness", hint: "Awareness favours X, video and Instagram reach." },
@@ -36,6 +36,7 @@ export default function NewContent() {
   const [stage, setStage] = useState(0);
   const [err, setErr] = useState("");
   const [url, setUrl] = useState("");
+  const [ytUrl, setYtUrl] = useState("");
   const [cfg, setCfg] = useState<{ firecrawl?: boolean; gemini?: boolean; supabase?: boolean; slack?: boolean }>({});
   useEffect(() => { fetch("/api/config").then((r) => r.json()).then(setCfg).catch(() => {}); }, []);
   const timer = useRef<ReturnType<typeof setInterval> | null>(null);
@@ -46,8 +47,8 @@ export default function NewContent() {
     try {
       const brand = JSON.stringify({ name: brandName, tone, banned: banned.split(",").map((s) => s.trim()).filter(Boolean) });
       let c: Campaign;
-      const fields = { goal, audience: sample ? "" : audience, brand, pastPosts, storyLines: story, ...(tab === "url" && !sample ? { url } : {}) };
-      if (!sample && tab === "file" && file) {
+      const fields = { goal, audience: sample ? "" : audience, brand, pastPosts, storyLines: story, ...(tab === "url" && !sample ? { url } : {}), ...(tab === "yt" && !sample ? { youtube: ytUrl } : {}) };
+      if (!sample && (tab === "file" || tab === "voice") && file) {
         const fd = new FormData(); fd.append("file", file); Object.entries(fields).forEach(([k, v]) => fd.append(k, v));
         const r = await fetch("/api/extract", { method: "POST", body: fd });
         if (!r.ok) throw new Error((await r.json()).error); c = await r.json();
@@ -60,7 +61,8 @@ export default function NewContent() {
     finally { if (timer.current) clearInterval(timer.current); }
   }
 
-  const canBuild = (tab === "paste" && text.trim().length > 40) || (tab === "file" && !!file) || (tab === "url" && !!cfg.firecrawl && /^https?:\/\/\S+\.\S+/.test(url));
+  const canBuild = (tab === "paste" && text.trim().length > 40) || (tab === "file" && !!file) || (tab === "url" && !!cfg.firecrawl && /^https?:\/\/\S+\.\S+/.test(url))
+    || (tab === "yt" && !!cfg.gemini && /(youtube\.com|youtu\.be)\//.test(ytUrl)) || (tab === "voice" && !!cfg.gemini && !!file);
 
   return (
     <div className="fade-up">
@@ -73,7 +75,7 @@ export default function NewContent() {
         <section className="card p-5">
           <div className="flex flex-wrap gap-1.5 border-b border-line pb-3" role="tablist">
             {TABS.map((t) => (
-              <button key={t.id} role="tab" aria-selected={tab === t.id} onClick={() => setTab(t.id)}
+              <button key={t.id} role="tab" aria-selected={tab === t.id} onClick={() => { setTab(t.id); setFile(null); }}
                 className={`px-3 py-1.5 rounded-lg text-[13.5px] font-medium ${tab === t.id ? "bg-pale text-primary" : "text-body2 hover:bg-soft"}`}>
                 {t.label}{!(t.ready || (t.id === "url" && cfg.firecrawl)) && <span className="ml-1.5 text-[10.5px] text-muted">soon</span>}
               </button>
@@ -90,10 +92,10 @@ export default function NewContent() {
           )}
           {tab === "file" && (
             <label className="mt-4 flex flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed border-line2 bg-soft p-10 text-center cursor-pointer hover:border-primary">
-              <input type="file" accept=".pdf,.txt,.md" className="sr-only" onChange={(e) => setFile(e.target.files?.[0] ?? null)} />
+              <input type="file" accept=".pdf,.docx,.txt,.md" className="sr-only" onChange={(e) => setFile(e.target.files?.[0] ?? null)} />
               <div className="w-11 h-11 rounded-full bg-pale text-primary grid place-items-center text-xl">↑</div>
               <div className="font-semibold text-heading">Drop a file or click to upload</div>
-              <div className="text-[13px] text-muted">PDF, DOCX, MP3 or M4A, up to 50 MB (PDF and text work today)</div>
+              <div className="text-[13px] text-muted">PDF, DOCX, MP3 or M4A, up to 50 MB (PDF, DOCX and text here; audio goes in Voice note)</div>
               {file && <span className="pill bg-ok-bg text-ok mt-2">✓ {file.name} · read on build</span>}
             </label>
           )}
@@ -105,10 +107,27 @@ export default function NewContent() {
               <p className="text-[12px] text-muted mt-1.5">We read the main text of the page with Firecrawl. Paywalled or login pages won&apos;t work.</p>
             </div>
           )}
-          {((tab === "url" && !cfg.firecrawl) || tab === "yt" || tab === "voice") && (
+          {tab === "yt" && (
+            <div className="mt-4">
+              <label htmlFor="yt" className="label">YouTube link</label>
+              <input id="yt" type="url" value={ytUrl} onChange={(e) => setYtUrl(e.target.value)} placeholder="https://www.youtube.com/watch?v=…"
+                className="mt-2 w-full rounded-xl border border-line2 bg-soft px-4 py-3 text-[14px] focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary/30" />
+              <p className="text-[12px] text-muted mt-1.5">Gemini watches the video and writes a transcript. Public videos only; long videos take a minute or two.</p>
+            </div>
+          )}
+          {tab === "voice" && (
+            <label className="mt-4 flex flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed border-line2 bg-soft p-10 text-center cursor-pointer hover:border-primary">
+              <input type="file" accept=".mp3,.m4a,.wav,.ogg,.webm,.aac,.flac,audio/*" className="sr-only" onChange={(e) => setFile(e.target.files?.[0] ?? null)} />
+              <div className="w-11 h-11 rounded-full bg-pale text-primary grid place-items-center text-xl">🎙</div>
+              <div className="font-semibold text-heading">Upload a voice note</div>
+              <div className="text-[13px] text-muted">MP3, M4A, WAV or OGG, up to 19 MB. We transcribe it, then build the plan.</div>
+              {file && <span className="pill bg-ok-bg text-ok mt-2">✓ {file.name}</span>}
+            </label>
+          )}
+          {tab === "url" && !cfg.firecrawl && (
             <div className="mt-4 rounded-xl bg-soft border border-line p-8 text-center">
               <div className="font-semibold text-heading">Coming soon</div>
-              <p className="text-[13.5px] text-muted mt-1">{tab === "url" ? "Blog links read through Firecrawl once a key is added. For now, paste the article text." : "Use Paste text or Upload file for now."}</p>
+              <p className="text-[13.5px] text-muted mt-1">Blog links read through Firecrawl once a key is added. For now, paste the article text.</p>
             </div>
           )}
 

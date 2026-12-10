@@ -3,8 +3,10 @@ import { extract, newCampaign, SAMPLE_TEXT, voiceFrom } from "@/lib/build";
 import { saveCampaign } from "@/lib/store";
 import type { Goal } from "@/lib/types";
 import { scrapeUrl } from "@/lib/integrations/firecrawl";
+import { AUDIO_TYPES, docxText, transcribeAudio, transcribeYouTube } from "@/lib/integrations/media";
+import type { Campaign } from "@/lib/types";
 
-export const maxDuration = 60;
+export const maxDuration = 300;
 
 async function pdfText(buf: ArrayBuffer): Promise<{ text: string; pages: number }> {
   const { extractText, getDocumentProxy } = await import("unpdf");
@@ -23,8 +25,12 @@ export async function POST(req: Request) {
 
   const goal = (body.goal as Goal) || "leads";
   const sample = body.sample === "true" || (body.sample as unknown) === true;
-  let text = body.text ?? "", pages: number | undefined, kind: "paste" | "pdf" | "sample" | "url" = "paste", label = "Pasted text", filename: string | undefined;
+  let text = body.text ?? "", pages: number | undefined, kind: Campaign["source"]["kind"] = "paste", label = "Pasted text", filename: string | undefined;
   if (sample) { text = SAMPLE_TEXT(); kind = "sample"; label = "Sample · demo digest of public reports"; pages = 4; }
+  else if (body.youtube) {
+    try { const r = await transcribeYouTube(body.youtube); text = r.text; kind = "youtube"; label = "YouTube · transcript"; filename = body.youtube; }
+    catch (e) { return NextResponse.json({ error: (e as Error).message }, { status: 400 }); }
+  }
   else if (body.url) {
     try { const r = await scrapeUrl(body.url); text = r.text; kind = "url"; label = `Blog · ${new URL(body.url).hostname}`; filename = body.url; }
     catch (e) { return NextResponse.json({ error: (e as Error).message }, { status: 400 }); }
@@ -32,6 +38,11 @@ export async function POST(req: Request) {
   else if (file) {
     const f = file as File; filename = f.name;
     if (f.name.toLowerCase().endsWith(".pdf")) { const r = await pdfText(await f.arrayBuffer()); text = r.text; pages = r.pages; kind = "pdf"; label = `PDF · ${f.name}`; }
+    else if (f.name.toLowerCase().endsWith(".docx")) { text = await docxText(await f.arrayBuffer()); kind = "docx"; label = `DOCX · ${f.name}`; }
+    else if (AUDIO_TYPES[f.name.split(".").pop()?.toLowerCase() ?? ""]) {
+      try { text = await transcribeAudio(await f.arrayBuffer(), f.name); kind = "audio"; label = `Voice note · ${f.name}`; }
+      catch (e) { return NextResponse.json({ error: (e as Error).message }, { status: 400 }); }
+    }
     else { text = await f.text(); label = `File · ${f.name}`; }
   }
   if (!text.trim()) return NextResponse.json({ error: "No content to read" }, { status: 400 });
