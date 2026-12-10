@@ -108,3 +108,9 @@ export function newCampaign(o: { text: string; kind: Campaign["source"]["kind"];
     channelPlans: [], chapters: [], realClicks: {}, aiMode: "fixture",
   };
 }
+
+/** Sharpen a single new chapter (used by "Add to plan"): live generation if possible, else template. */
+export async function sharpenOne(c: Campaign, slot: Slot): Promise<ChapterDraft> {
+  const live = hasKey() ? await generateChannel([slot], c) : null;
+  return live?.[0] ?? templateDraft(slot.channel, slot.role, slot.angle, c.extract.claims, c.storyLines);
+}
