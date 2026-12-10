@@ -1,0 +1,875 @@
+{
+  "linkedin|hook,reveal,payoff": [
+    {
+      "title": "Where Cold Email Replies Actually Come From",
+      "hooks": [
+        {
+          "approach": "data",
+          "text": "58% of all cold email replies come from step one. Most teams obsess over follow-ups, but your first message does the heavy lifting.",
+          "claimIds": [
+            "c1"
+          ],
+          "ratings": {
+            "specificity": 4,
+            "curiosity": 3,
+            "clarity": 4
+          }
+        },
+        {
+          "approach": "contrarian",
+          "text": "Follow-ups are not the main event. They contribute 42% of total replies, while your first message drives the other 58%.",
+          "claimIds": [
+            "c1",
+            "c2"
+          ],
+          "ratings": {
+            "specificity": 4,
+            "curiosity": 3,
+            "clarity": 4
+          }
+        },
+        {
+          "approach": "story",
+          "text": "I used to spend hours polishing follow-up sequences. Then I looked at the numbers: 58% of all replies arrive on step one.",
+          "claimIds": [
+            "c1"
+          ],
+          "ratings": {
+            "specificity": 4,
+            "curiosity": 3,
+            "clarity": 4
+          }
+        }
+      ],
+      "body": "Step one sets your outcome. The first email earns a 1.18% reply rate, while step seven drops to 0.33%. Follow-ups matter, but they only remind. If your opening touch misses the mark, sequence length will not save it. The math says step one does most of the work. If you want better response numbers, fix the first touch before adding five follow-ups.\n\n#ColdEmail #B2B #Sales",
+      "ctaOptions": [
+        {
+          "rung": "comment",
+          "text": "Comment BENCHMARK below and I will DM you our cold outreach digest."
+        },
+        {
+          "rung": "dm_keyword",
+          "text": "DM me the word BENCHMARK to get the full digest."
+        }
+      ],
+      "teases": "Next, I will break down why most founders misread industry reply rate benchmarks.",
+      "claimIdsUsed": [
+        "c1",
+        "c3"
+      ],
+      "firstComment": "Full digest: [link]"
+    },
+    {
+      "title": "Why You Are Misreading Reply Benchmarks",
+      "hooks": [
+        {
+          "approach": "contrarian",
+          "text": "Teams compare their reply rate against whichever number looks best. They end up misreading their actual pipeline health.",
+          "claimIds": [
+            "c8"
+          ],
+          "ratings": {
+            "specificity": 2,
+            "curiosity": 3,
+            "clarity": 3
+          }
+        },
+        {
+          "approach": "data",
+          "text": "Instantly reports a 3.43% average reply rate, while Belkins reports 0.45% per email sent. They are measuring completely different things.",
+          "claimIds": [
+            "c5",
+            "c6",
+            "c8"
+          ],
+          "ratings": {
+            "specificity": 5,
+            "curiosity": 4,
+            "clarity": 5
+          }
+        },
+        {
+          "approach": "story",
+          "text": "On Monday I pointed out that first emails drive most replies. Then a founder asked me which benchmark they should measure against.",
+          "claimIds": [
+            "c1",
+            "c8"
+          ],
+          "ratings": {
+            "specificity": 3,
+            "curiosity": 4,
+            "clarity": 4
+          }
+        }
+      ],
+      "body": "On Monday we said 58% of replies come from step one. Now look at the benchmarks people quote.\n\nInstantly claims an average reply rate of 3.43%, with top performers above 10%. Belkins measured a 0.45% average reply rate per email sent. Meanwhile, the median sender gets a 0.74% reply rate.\n\nThese benchmarks are not like-for-like. You have an overall average, an average per email sent, and a median sender rate. Audience size shifts the math too: very small companies (0-10 employees) reply at 0.72%, while enterprises with 10,000+ employees reply at 0.22%. Founders reply at 0.57%, compared to C-level executives at 0.42%.\n\nStop picking the benchmark that flatters your ego. Match your metric to your audience and measurement method.\n\n#Outreach #B2BStrategy #SalesData",
+      "ctaOptions": [
+        {
+          "rung": "comment",
+          "text": "Comment DATA to get our breakdown of cold email metrics sent to your inbox."
+        },
+        {
+          "rung": "save",
+          "text": "Save this post to reference these benchmark baselines later."
+        }
+      ],
+      "teases": "Next, I will show what happens when you cut word count on step one.",
+      "claimIdsUsed": [
+        "c1",
+        "c5",
+        "c6",
+        "c7",
+        "c8",
+        "c9",
+        "c10"
+      ],
+      "firstComment": "Full digest: [link]"
+    },
+    {
+      "title": "Cutting Step One Down to 45 Words",
+      "hooks": [
+        {
+          "approach": "data",
+          "text": "Cold emails under 50 words earn a 1.47% reply rate. Long pitches fail before prospects finish skimming.",
+          "claimIds": [
+            "c4"
+          ],
+          "ratings": {
+            "specificity": 5,
+            "curiosity": 4,
+            "clarity": 5
+          }
+        },
+        {
+          "approach": "contrarian",
+          "text": "You do not need three paragraphs to sell your product. Data shows first emails under 50 words get the highest reply rate.",
+          "claimIds": [
+            "c4"
+          ],
+          "ratings": {
+            "specificity": 4,
+            "curiosity": 3,
+            "clarity": 4
+          }
+        },
+        {
+          "approach": "story",
+          "text": "I rewrote our initial outreach draft to be ruthlessly brief. Step one emails under 50 words pull the highest response.",
+          "claimIds": [
+            "c4"
+          ],
+          "ratings": {
+            "specificity": 4,
+            "curiosity": 3,
+            "clarity": 4
+          }
+        }
+      ],
+      "body": "Here is the summary of what we covered: step one drives 58% of all replies, and standard benchmarks cannot be compared blindly.\n\nTo raise reply rates on that first touch, tighten the copy. First emails under 50 words earn a 1.47% reply rate.\n\nExample, not a real result: We cut our first email from 140 words to 45 and replies felt warmer within two weeks.\n\nWrite one problem. Propose one next step. Cut the rest.\n\nHow many words is your current cold email?\n\n#ColdEmail #Copywriting #FounderSales",
+      "ctaOptions": [
+        {
+          "rung": "comment",
+          "text": "Comment TEMPLATE and I will DM you the short-form framework."
+        },
+        {
+          "rung": "dm_keyword",
+          "text": "DM me TEMPLATE to get the short email teardown."
+        }
+      ],
+      "teases": null,
+      "claimIdsUsed": [
+        "c1",
+        "c4",
+        "c11"
+      ],
+      "firstComment": "Full digest: [link]"
+    }
+  ],
+  "newsletter|hook,reveal,payoff": [
+    {
+      "title": "The first email does most of the heavy lifting",
+      "hooks": [
+        {
+          "approach": "data",
+          "text": "58% of all replies come from step one of a cold email campaign.",
+          "claimIds": [
+            "c1"
+          ],
+          "ratings": {
+            "specificity": 4,
+            "curiosity": 3,
+            "clarity": 5
+          }
+        },
+        {
+          "approach": "story",
+          "text": "I used to watch our team rely on long follow-up cadences while step one did the work.",
+          "claimIds": [
+            "c1"
+          ],
+          "ratings": {
+            "specificity": 3,
+            "curiosity": 3,
+            "clarity": 4
+          }
+        },
+        {
+          "approach": "contrarian",
+          "text": "Follow-up sequences do not save a campaign if the first email falls flat.",
+          "claimIds": [
+            "c1",
+            "c2"
+          ],
+          "ratings": {
+            "specificity": 2,
+            "curiosity": 3,
+            "clarity": 3
+          }
+        }
+      ],
+      "body": "Previously on: nothing yet. This is part 1. Most founder-sellers treat the first cold email as a light opener and trust the sequence to do the selling. That assumption wastes pipeline. The data shows 58% of all replies come from step one of a cold email campaign. Follow-ups contribute 42% of total replies. The first email earns a 1.18% reply rate, while the seventh earns 0.33%. If the opening touch fails, later reminders rarely rescue it. Review your sequence metrics today. Which step generates the bulk of your replies?",
+      "ctaOptions": [
+        {
+          "rung": "click",
+          "text": "Read the full cold email sequence teardown"
+        },
+        {
+          "rung": "reply",
+          "text": "Reply AUDIT to review your sequence step distribution"
+        }
+      ],
+      "teases": "Next up: why the outbound benchmark you track is misleading you.",
+      "claimIdsUsed": [
+        "c1",
+        "c2",
+        "c3"
+      ],
+      "subject": "Where your cold email replies actually come from"
+    },
+    {
+      "title": "Why teams misread their reply rates",
+      "hooks": [
+        {
+          "approach": "data",
+          "text": "The median sender gets a 0.74% reply rate.",
+          "claimIds": [
+            "c7"
+          ],
+          "ratings": {
+            "specificity": 4,
+            "curiosity": 3,
+            "clarity": 5
+          }
+        },
+        {
+          "approach": "story",
+          "text": "I often review client dashboards where teams pick industry numbers at random.",
+          "claimIds": [
+            "c8"
+          ],
+          "ratings": {
+            "specificity": 2,
+            "curiosity": 3,
+            "clarity": 3
+          }
+        },
+        {
+          "approach": "contrarian",
+          "text": "Comparing your cold email stats against popular averages misleads your strategy.",
+          "claimIds": [
+            "c8"
+          ],
+          "ratings": {
+            "specificity": 2,
+            "curiosity": 3,
+            "clarity": 3
+          }
+        }
+      ],
+      "body": "Previously on: we showed that 58% of replies come from your first email. On Monday we said step one does the heavy lifting. Today, the problem is how founders measure outcomes. Teams compare their reply rate with whichever average looks best, so they misread their own results. The benchmarks are not like-for-like: an average, an average per email sent, and a median. Instantly reports an average reply rate of 3.43%, with top performers above 10%. Belkins measured a 0.45% average reply rate across 2025 campaigns, per email sent. Meanwhile, the median sender gets a 0.74% reply rate. Standardize your calculation method before judging campaign performance. How do you calculate your outbound reply rate today?",
+      "ctaOptions": [
+        {
+          "rung": "click",
+          "text": "View our complete outbound metrics guide"
+        },
+        {
+          "rung": "reply",
+          "text": "Reply with your current formula to compare it against peers"
+        }
+      ],
+      "teases": "Next up: what happens when you cut email copy to under 50 words.",
+      "claimIdsUsed": [
+        "c1",
+        "c5",
+        "c6",
+        "c7",
+        "c8"
+      ],
+      "subject": "The benchmark you are tracking is misleading"
+    },
+    {
+      "title": "Shortening step one to under 50 words",
+      "hooks": [
+        {
+          "approach": "data",
+          "text": "First emails under 50 words earn the highest reply rate, 1.47%.",
+          "claimIds": [
+            "c4"
+          ],
+          "ratings": {
+            "specificity": 5,
+            "curiosity": 4,
+            "clarity": 5
+          }
+        },
+        {
+          "approach": "story",
+          "text": "We cut our first email from 140 words to 45 and replies felt warmer within two weeks (Example, not a real result).",
+          "claimIds": [
+            "c11"
+          ],
+          "ratings": {
+            "specificity": 4,
+            "curiosity": 4,
+            "clarity": 4
+          }
+        },
+        {
+          "approach": "contrarian",
+          "text": "Adding background context to your first cold email reduces prospect response rates.",
+          "claimIds": [
+            "c4"
+          ],
+          "ratings": {
+            "specificity": 3,
+            "curiosity": 3,
+            "clarity": 4
+          }
+        }
+      ],
+      "body": "Previously on: we covered step one reply shares and why standard benchmarks mislead teams. On Monday and Tuesday we saw that step one earns 58% of all replies and benchmarks cannot be mixed. Now here is the structural fix for your opening message. First emails under 50 words earn the highest reply rate, 1.47%. For context: we cut our first email from 140 words to 45 and replies felt warmer within two weeks (Example, not a real result). Shorter emails respect time and make answering painless. Trim your primary cold email under 50 words today. Will you shorten your step one copy this week?",
+      "ctaOptions": [
+        {
+          "rung": "click",
+          "text": "Download the under-50-word email framework"
+        },
+        {
+          "rung": "reply",
+          "text": "Reply with your step one draft for a 50-word edit"
+        }
+      ],
+      "teases": null,
+      "claimIdsUsed": [
+        "c1",
+        "c4",
+        "c11"
+      ],
+      "subject": "What happens when you cut email length to 45 words"
+    }
+  ],
+  "x|hook,twist": [
+    {
+      "title": "The First Email Does the Heavy Lifting",
+      "hooks": [
+        {
+          "approach": "data",
+          "text": "58% of all replies come from step one of a cold email campaign. Follow-ups only contribute 42%. If your first touch is weak, the rest of your sequence cannot save it.",
+          "claimIds": [
+            "c1",
+            "c2"
+          ],
+          "ratings": {
+            "specificity": 4,
+            "curiosity": 3,
+            "clarity": 4
+          }
+        },
+        {
+          "approach": "story",
+          "text": "I used to put most of my effort into multi-step follow-ups. Then I saw the numbers: 58% of replies come from step one. I was spending my time on the wrong part of the funnel.",
+          "claimIds": [
+            "c1"
+          ],
+          "ratings": {
+            "specificity": 4,
+            "curiosity": 4,
+            "clarity": 4
+          }
+        },
+        {
+          "approach": "contrarian",
+          "text": "Most sales advice tells you the fortune is in the follow-up. That is backwards. 58% of cold email replies happen on step one, while step seven drops to a 0.33% reply rate.",
+          "claimIds": [
+            "c1",
+            "c3"
+          ],
+          "ratings": {
+            "specificity": 5,
+            "curiosity": 4,
+            "clarity": 4
+          }
+        }
+      ],
+      "body": "Most founders treat cold outreach as an endurance sport. They build six or seven steps, hoping sheer persistence closes the deal. The data says otherwise.\n\nThe first email earns a 1.18% reply rate. By the seventh email, that rate falls to 0.33%. Follow-ups only bring in 42% of total replies.\n\nTo fix your outbound, fix the opening note. First emails under 50 words earn the highest reply rate at 1.47%. Keep it short and clear.\n\nReview your sequence today. Cut the intro down to under 50 words and track what happens. Grab our template here: [link]. What does your step one look like?",
+      "ctaOptions": [
+        {
+          "rung": "reply",
+          "text": "Reply TEMPLATE and I will send over our short cold email framework."
+        },
+        {
+          "rung": "click",
+          "text": "Click the link to get our under-50-words outbound guide: [link]"
+        },
+        {
+          "rung": "save",
+          "text": "Save this thread to audit your outbound sequence this week."
+        }
+      ],
+      "teases": "Next, we look at why the reply rate benchmarks you read online are misleading.",
+      "claimIdsUsed": [
+        "c1",
+        "c2",
+        "c3",
+        "c4"
+      ]
+    },
+    {
+      "title": "Stop Chasing a Single Cold Email Benchmark",
+      "hooks": [
+        {
+          "approach": "data",
+          "text": "Published reply rates range from 0.45% to 3.43%. Belkins found 0.45% per email sent. Instantly saw a 3.43% average. There is no single benchmark to judge your outbound by.",
+          "claimIds": [
+            "c5",
+            "c6"
+          ],
+          "ratings": {
+            "specificity": 5,
+            "curiosity": 4,
+            "clarity": 4
+          }
+        },
+        {
+          "approach": "story",
+          "text": "I spent weeks wondering why my numbers did not match industry averages. Then I looked at the math: the median sender gets 0.74%, while top platforms claim 3.43%. They measure different things.",
+          "claimIds": [
+            "c5",
+            "c7",
+            "c8"
+          ],
+          "ratings": {
+            "specificity": 5,
+            "curiosity": 4,
+            "clarity": 4
+          }
+        },
+        {
+          "approach": "contrarian",
+          "text": "Stop asking what an average reply rate is. Published benchmarks compare apples to rocks: an average of 3.43%, an average per email sent of 0.45%, and a median of 0.74%.",
+          "claimIds": [
+            "c5",
+            "c6",
+            "c7",
+            "c8"
+          ],
+          "ratings": {
+            "specificity": 5,
+            "curiosity": 4,
+            "clarity": 4
+          }
+        }
+      ],
+      "body": "In my last thread, I broke down why step one matters most. But founders still ask me: what reply rate should I expect? The truth is, most public benchmarks are not like-for-like.\n\nInstantly reports an average reply rate of 3.43%, with top performers above 10%. Belkins measured a 0.45% average per email sent across 2025 campaigns. The median sender gets 0.74%.\n\nYour target also skews the number. Founders reply at 0.57%, compared to C-level executives at 0.42%. Small teams with 0-10 staff reply at 0.72%, while enterprises with 10,000+ staff reply at 0.22%.\n\nStop measuring yourself against blended stats. Benchmark against your exact company size and persona instead. Read our full breakdown: [link]. Who are you targeting this quarter?",
+      "ctaOptions": [
+        {
+          "rung": "click",
+          "text": "Click the link to read the full cold email benchmark breakdown: [link]"
+        },
+        {
+          "rung": "reply",
+          "text": "Reply TARGET and I will send our reply rate data by industry and title."
+        },
+        {
+          "rung": "save",
+          "text": "Save this thread so you stop comparing your outbound to vanity metrics."
+        }
+      ],
+      "teases": null,
+      "claimIdsUsed": [
+        "c5",
+        "c6",
+        "c7",
+        "c8",
+        "c9",
+        "c10"
+      ]
+    }
+  ],
+  "video|hook,test": [
+    {
+      "title": "Why Cold Email Follow-Ups Are Not the Main Event",
+      "hooks": [
+        {
+          "approach": "data",
+          "text": "58% of all cold email replies come from step one, not follow-ups.",
+          "claimIds": [
+            "c1"
+          ],
+          "ratings": {
+            "specificity": 4,
+            "curiosity": 3,
+            "clarity": 5
+          }
+        },
+        {
+          "approach": "story",
+          "text": "I checked our campaign stats and found the first email did all the work.",
+          "claimIds": [
+            "c1"
+          ],
+          "ratings": {
+            "specificity": 2,
+            "curiosity": 3,
+            "clarity": 4
+          }
+        },
+        {
+          "approach": "contrarian",
+          "text": "Your complex seven-step email sequence is mostly a waste of effort.",
+          "claimIds": [],
+          "ratings": {
+            "specificity": 2,
+            "curiosity": 3,
+            "clarity": 4
+          }
+        }
+      ],
+      "body": "[0–3s] On screen: Most replies happen on day one. Voiceover: Most founders spend their energy polishing lengthy follow-up cadences. [3–15s] On screen: 58% from step one. Voiceover: Here is the reality. 58% of all replies come from step one of a campaign. Follow-ups contribute 42% of total replies. [15–30s] On screen: Step 1: 1.18% vs Step 7: 0.33%. Voiceover: The first email in a sequence earns a 1.18% reply rate. By the seventh email, you earn a 0.33% reply rate. Follow-ups are simple reminders, not the pitch. [30–45s] On screen: Comment AUDIT for our breakdown. Voiceover: Shift your effort to the first touch. Comment AUDIT and I will send our cold outreach breakdown.",
+      "ctaOptions": [
+        {
+          "rung": "comment",
+          "text": "Comment AUDIT to get our sequence reply breakdown."
+        },
+        {
+          "rung": "dm_keyword",
+          "text": "DM me AUDIT to see the data on cold sequence drop-off."
+        }
+      ],
+      "teases": "Next, I will show you how to write that opening email in under 50 words.",
+      "claimIdsUsed": [
+        "c1",
+        "c2",
+        "c3"
+      ]
+    },
+    {
+      "title": "How to Write a First Cold Email Under 50 Words",
+      "hooks": [
+        {
+          "approach": "data",
+          "text": "First cold emails under 50 words earn the highest reply rate: 1.47%.",
+          "claimIds": [
+            "c4"
+          ],
+          "ratings": {
+            "specificity": 5,
+            "curiosity": 4,
+            "clarity": 5
+          }
+        },
+        {
+          "approach": "story",
+          "text": "I used to write long cold pitches until the data showed shorter wins.",
+          "claimIds": [
+            "c4"
+          ],
+          "ratings": {
+            "specificity": 3,
+            "curiosity": 3,
+            "clarity": 4
+          }
+        },
+        {
+          "approach": "contrarian",
+          "text": "Explaining your whole product in your first cold email kills your replies.",
+          "claimIds": [],
+          "ratings": {
+            "specificity": 3,
+            "curiosity": 4,
+            "clarity": 4
+          }
+        }
+      ],
+      "body": "[0–3s] On screen: Keep step one under 50 words. Voiceover: You do not need multiple paragraphs to get a reply from a prospect. [3–15s] On screen: Brevity earns 1.47% replies. Voiceover: In our last video, I shared that 58% of replies come from step one. Make that first touch count. First emails under 50 words earn the highest reply rate, 1.47%. [15–30s] On screen: Research beats length. Voiceover: Target size matters too. Founders reply at 0.57%, compared to C-level executives at 0.42%. Small teams of 0 to 10 employees reply at 0.72%, while enterprises with 10,000 or more employees sit at 0.22%. [30–45s] On screen: Comment SCRIPT for the template. Voiceover: Keep your opening sentence specific and cut the rest. Comment SCRIPT to get my under-50-word outreach template.",
+      "ctaOptions": [
+        {
+          "rung": "comment",
+          "text": "Comment SCRIPT to get our under-50-word email template."
+        },
+        {
+          "rung": "dm_keyword",
+          "text": "DM me SCRIPT and I will send the exact first-touch format."
+        }
+      ],
+      "teases": null,
+      "claimIdsUsed": [
+        "c1",
+        "c4",
+        "c9",
+        "c10"
+      ]
+    }
+  ],
+  "community|hook,your_turn": [
+    {
+      "title": "Why your first cold email does the real work",
+      "hooks": [
+        {
+          "approach": "data",
+          "text": "58% of all cold email replies come from step one.",
+          "claimIds": [
+            "c1"
+          ],
+          "ratings": {
+            "specificity": 4,
+            "curiosity": 3,
+            "clarity": 4
+          }
+        },
+        {
+          "approach": "story",
+          "text": "I used to put my best copy into sequence step four, thinking persistence was the real lever.",
+          "claimIds": [],
+          "ratings": {
+            "specificity": 3,
+            "curiosity": 4,
+            "clarity": 4
+          }
+        },
+        {
+          "approach": "contrarian",
+          "text": "Your follow-up sequence is just a reminder service, not the main event.",
+          "claimIds": [
+            "c1",
+            "c2"
+          ],
+          "ratings": {
+            "specificity": 2,
+            "curiosity": 3,
+            "clarity": 3
+          }
+        }
+      ],
+      "body": "Step one brings in 58% of all replies. Follow-ups contribute 42%, but reply rates decay fast: step one earns a 1.18% reply rate, while step seven drops to 0.33%. If the opener fails to connect, later touches rarely save it. How many steps are you running before you pull the plug?",
+      "ctaOptions": [
+        {
+          "rung": "reply",
+          "text": "Reply with how many steps you run in your sequence."
+        },
+        {
+          "rung": "comment",
+          "text": "Drop a comment on whether your first email drives most of your pipeline."
+        }
+      ],
+      "teases": "Next, why teams misread their reply rates by picking the wrong benchmark.",
+      "claimIdsUsed": [
+        "c1",
+        "c2",
+        "c3"
+      ]
+    },
+    {
+      "title": "Stop comparing unlike cold email benchmarks",
+      "hooks": [
+        {
+          "approach": "data",
+          "text": "Instantly reports a 3.43% average reply rate, while the median sender gets 0.74%.",
+          "claimIds": [
+            "c5",
+            "c7"
+          ],
+          "ratings": {
+            "specificity": 5,
+            "curiosity": 4,
+            "clarity": 5
+          }
+        },
+        {
+          "approach": "story",
+          "text": "A founder showed me their 1% reply rate last week, convinced their outbound was broken.",
+          "claimIds": [],
+          "ratings": {
+            "specificity": 3,
+            "curiosity": 3,
+            "clarity": 4
+          }
+        },
+        {
+          "approach": "contrarian",
+          "text": "Teams compare their results to whichever benchmark looks best, misreading their performance.",
+          "claimIds": [
+            "c8"
+          ],
+          "ratings": {
+            "specificity": 2,
+            "curiosity": 3,
+            "clarity": 3
+          }
+        }
+      ],
+      "body": "Published numbers are not like-for-like. Instantly lists a 3.43% average. Belkins measured 0.45% per email sent. Meanwhile, the median sender gets 0.74%. When you measure against mismatched metrics, you draw the wrong conclusions about your copy. Which benchmark are you evaluating your outbound against?",
+      "ctaOptions": [
+        {
+          "rung": "reply",
+          "text": "Reply with the baseline metric you use to judge campaign health."
+        },
+        {
+          "rung": "comment",
+          "text": "Comment below with how you define a successful reply rate."
+        }
+      ],
+      "teases": null,
+      "claimIdsUsed": [
+        "c5",
+        "c6",
+        "c7",
+        "c8"
+      ]
+    }
+  ],
+  "reddit|test": [
+    {
+      "title": "Keep step one under 50 words",
+      "hooks": [
+        {
+          "approach": "data",
+          "text": "58% of all cold email replies come from step one. Stop saving the good stuff for follow-ups.",
+          "claimIds": [
+            "c1"
+          ],
+          "ratings": {
+            "specificity": 5,
+            "curiosity": 4,
+            "clarity": 5
+          }
+        },
+        {
+          "approach": "story",
+          "text": "I used to write five-step sequences, until I saw the first email earns 1.18% while the seventh drops to 0.33%.",
+          "claimIds": [
+            "c3"
+          ],
+          "ratings": {
+            "specificity": 5,
+            "curiosity": 4,
+            "clarity": 5
+          }
+        },
+        {
+          "approach": "contrarian",
+          "text": "Long cold emails do not build trust. Emails under 50 words win the highest reply rate.",
+          "claimIds": [
+            "c4"
+          ],
+          "ratings": {
+            "specificity": 4,
+            "curiosity": 3,
+            "clarity": 4
+          }
+        }
+      ],
+      "body": "Most outbound advice tells you to build long, multi-touch sequences. The data shows diminishing returns. Step one brings in 58% of all replies, while follow-ups account for 42%. The first email earns a 1.18% reply rate, dropping all the way to 0.33% by the seventh email.\n\nShorter messages also perform better. First emails under 50 words hit a 1.47% reply rate, which is the highest bracket.\n\nHere is a practical test for your next batch: research a relevant first line, state the problem directly, and trim the entire message down to under 50 words before sending. Stop spreading your best points across six follow-up steps.\n\nWhat is your current word count on step one, and do your follow-ups actually convert?",
+      "ctaOptions": [
+        {
+          "rung": "reply",
+          "text": "Drop your current first-email word count below. Curious if anyone keeping it under 50 words sees the same jump."
+        },
+        {
+          "rung": "reply",
+          "text": "Reply with how many steps you run before giving up on a lead."
+        }
+      ],
+      "teases": null,
+      "claimIdsUsed": [
+        "c1",
+        "c2",
+        "c3",
+        "c4"
+      ]
+    }
+  ],
+  "instagram|twist": [
+    {
+      "title": "The Cold Email Benchmark Myth",
+      "hooks": [
+        {
+          "approach": "data",
+          "text": "Published cold email benchmarks range wildly from 0.45% to 3.43%.",
+          "claimIds": [
+            "c5",
+            "c6"
+          ],
+          "ratings": {
+            "specificity": 4,
+            "curiosity": 3,
+            "clarity": 4
+          }
+        },
+        {
+          "approach": "story",
+          "text": "I used to judge my outbound by one number. Then I saw how mismatched data is.",
+          "claimIds": [
+            "c8"
+          ],
+          "ratings": {
+            "specificity": 2,
+            "curiosity": 4,
+            "clarity": 3
+          }
+        },
+        {
+          "approach": "contrarian",
+          "text": "There is no single cold email benchmark you should be aiming for.",
+          "claimIds": [
+            "c5",
+            "c6",
+            "c8"
+          ],
+          "ratings": {
+            "specificity": 2,
+            "curiosity": 3,
+            "clarity": 3
+          }
+        }
+      ],
+      "body": "Comparing your outbound to generic benchmarks will mislead you. At SBL.so, I look at how the data was gathered before setting targets. Instantly reports a 3.43% average reply rate, while Belkins measured 0.45% per email sent across 2025 campaigns. The median sender gets 0.74%. These are an average, an average per email sent, and a median. They are not like-for-like numbers. DM BENCHMARK and I will send over our cold outbound framework.",
+      "ctaOptions": [
+        {
+          "rung": "dm_keyword",
+          "text": "DM BENCHMARK to get our cold outbound framework."
+        },
+        {
+          "rung": "save",
+          "text": "Save this carousel to reference real benchmark metrics later."
+        }
+      ],
+      "teases": null,
+      "claimIdsUsed": [
+        "c5",
+        "c6",
+        "c7",
+        "c8",
+        "c9"
+      ],
+      "slides": [
+        "Published cold email benchmarks range from 0.45% to 3.43%. Here is the reality.",
+        "Instantly reports an average reply rate of 3.43%, with top performers above 10%.",
+        "Belkins measured a 0.45% average reply rate across 2025 campaigns, per email sent.",
+        "Meanwhile, the median sender gets a 0.74% reply rate.",
+        "These benchmarks are not like-for-like: an average, an average per email sent, and a median.",
+        "Audience also changes results. Founders reply at 0.57%, while C-level executives reply at 0.42%.",
+        "Save this post or DM BENCHMARK to see how we evaluate outbound at SBL.so."
+      ]
+    }
+  ]
+}
