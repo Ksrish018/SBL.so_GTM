@@ -1,0 +1,33 @@
+Outreach Benchmarks 2026: demo digest
+A short digest of three public cold email reports, made by the Storyline team for a demo. Every finding below is quoted from a public report and cited. The boxed story at the end is a fictional example.
+
+[Page 1] Finding 1: The first email does most of the work
+Instantly's Cold Email Benchmark Report 2026 found that 58% of all replies are generated from step one in a cold email campaign. The remaining follow-ups contribute 42% of total replies.
+Smartlead's State of Cold Email 2026 points the same way: the first email in a sequence earns a 1.18% reply rate, and the seventh earns 0.33%.
+Source: Instantly, Cold Email Benchmark Report 2026 (instantly.ai/cold-email-benchmark-report-2026); Smartlead, The State of Cold Email 2026 (smartlead.ai/benchmarks).
+
+[Page 2] Finding 2: Short first emails win
+Smartlead found that first emails under 50 words earn the highest reply rate, 1.47%.
+Source: Smartlead, The State of Cold Email 2026 (smartlead.ai/benchmarks).
+
+[Page 2] Finding 3: The benchmarks disagree
+Instantly reports an overall average reply rate of 3.43%, with top performers exceeding 10%.
+Belkins reports that the average reply rate across all 2025 campaigns was 0.45%, measured against total emails sent.
+Smartlead reports that the median sender gets a 0.74% reply rate.
+These numbers are not like-for-like. Instantly reports an average, Belkins reports an average per email sent, and Smartlead reports a median. Your benchmark depends on who measured it.
+Source: Instantly (instantly.ai/cold-email-benchmark-report-2026); Belkins, B2B cold email response rates, 2026 study (belkins.io/blog/cold-email-response-rates); Smartlead (smartlead.ai/benchmarks).
+
+[Page 3] Finding 4: Founders reply more than executives
+Belkins found that founders and owners responded more than any other seniority group (0.57%), outperforming C-level executives (0.42%).
+Very small companies (0-10 employees) reply at 0.72%, versus 0.22% for enterprises with 10,000+ employees.
+Source: Belkins, B2B cold email response rates, 2026 study (belkins.io/blog/cold-email-response-rates).
+
+[Page 3] Finding 5: The common mistake
+Teams often compare their own reply rate with whichever average looks best. A team measuring replies per email sent against Instantly's 3.43% average will feel like it is failing, while the same team measured against Belkins' 0.45% will feel like it is winning. Pick one definition, then compare.
+
+[Page 4] How to use this
+Put the effort into step one: research the first line, keep the first email under 50 words, and treat follow-ups as reminders, not new pitches.
+
+[Page 4] FICTIONAL EXAMPLE FOR DEMO: What we changed in our own outreach
+We cut our first email from 140 words to 45 and moved our case study into the second step. Our team felt the replies were warmer within two weeks.
+(This box is a fictional example written for the demo. It is not a real result.)

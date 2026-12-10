@@ -1,0 +1,26 @@
+{
+  "title": "Outreach Benchmarks 2026",
+  "summary": "Three public cold email reports agree that the first email earns most replies and short first emails win. They disagree on what a 'good' reply rate is, because each measures it differently.",
+  "angles": [
+    { "id": "a1", "type": "surprising", "text": "58% of replies come from the very first email; follow-ups are reminders, not the main event", "location": "Page 1 · Finding 1" },
+    { "id": "a2", "type": "myth", "text": "There is no single cold email benchmark: published averages range from 0.45% to 3.43%", "location": "Page 2 · Finding 3" },
+    { "id": "a3", "type": "mistake", "text": "Teams compare their reply rate with whichever average looks best, so they misread their own results", "location": "Page 3 · Finding 5" },
+    { "id": "a4", "type": "howto", "text": "Put the effort into step one: research the first line and keep it under 50 words", "location": "Page 4 · How to use this" },
+    { "id": "a5", "type": "story", "text": "Cutting a first email from 140 words to 45 (fictional demo example)", "location": "Page 4 · Fictional example" }
+  ],
+  "claims": [
+    { "id": "c1", "text": "58% of all replies come from step one of a cold email campaign", "quote": "58% of all replies are generated from step one in a cold email campaign", "location": "Page 1 · Finding 1", "citation": "Instantly, Cold Email Benchmark Report 2026 (instantly.ai/cold-email-benchmark-report-2026)", "hasNumber": true, "fictional": false },
+    { "id": "c2", "text": "Follow-ups contribute 42% of total replies", "quote": "The remaining follow-ups contribute 42% of total replies.", "location": "Page 1 · Finding 1", "citation": "Instantly, Cold Email Benchmark Report 2026 (instantly.ai/cold-email-benchmark-report-2026)", "hasNumber": true, "fictional": false },
+    { "id": "c3", "text": "The first email in a sequence earns a 1.18% reply rate; the seventh earns 0.33%", "quote": "the first email in a sequence earns a 1.18% reply rate, and the seventh earns 0.33%", "location": "Page 1 · Finding 1", "citation": "Smartlead, The State of Cold Email 2026 (smartlead.ai/benchmarks)", "hasNumber": true, "fictional": false },
+    { "id": "c4", "text": "First emails under 50 words earn the highest reply rate, 1.47%", "quote": "first emails under 50 words earn the highest reply rate, 1.47%", "location": "Page 2 · Finding 2", "citation": "Smartlead, The State of Cold Email 2026 (smartlead.ai/benchmarks)", "hasNumber": true, "fictional": false },
+    { "id": "c5", "text": "Instantly's average reply rate is 3.43%, with top performers above 10%", "quote": "Instantly reports an overall average reply rate of 3.43%, with top performers exceeding 10%.", "location": "Page 2 · Finding 3", "citation": "Instantly, Cold Email Benchmark Report 2026 (instantly.ai/cold-email-benchmark-report-2026)", "hasNumber": true, "fictional": false },
+    { "id": "c6", "text": "Belkins measured a 0.45% average reply rate across 2025 campaigns, per email sent", "quote": "the average reply rate across all 2025 campaigns was 0.45%, measured against total emails sent", "location": "Page 2 · Finding 3", "citation": "Belkins, B2B cold email response rates, 2026 study (belkins.io/blog/cold-email-response-rates)", "hasNumber": true, "fictional": false },
+    { "id": "c7", "text": "The median sender gets a 0.74% reply rate", "quote": "Smartlead reports that the median sender gets a 0.74% reply rate.", "location": "Page 2 · Finding 3", "citation": "Smartlead, The State of Cold Email 2026 (smartlead.ai/benchmarks)", "hasNumber": true, "fictional": false },
+    { "id": "c8", "text": "The benchmarks are not like-for-like: an average, an average per email sent, and a median", "quote": "These numbers are not like-for-like. Instantly reports an average, Belkins reports an average per email sent, and Smartlead reports a median.", "location": "Page 2 · Finding 3", "citation": "Storyline digest analysis of the three cited reports", "hasNumber": false, "fictional": false },
+    { "id": "c9", "text": "Founders and owners reply at 0.57%, more than C-level executives at 0.42%", "quote": "founders and owners responded more than any other seniority group (0.57%), outperforming C-level executives (0.42%)", "location": "Page 3 · Finding 4", "citation": "Belkins, B2B cold email response rates, 2026 study (belkins.io/blog/cold-email-response-rates)", "hasNumber": true, "fictional": false },
+    { "id": "c10", "text": "Very small companies (0-10 employees) reply at 0.72% versus 0.22% for enterprises with 10,000+ employees", "quote": "Very small companies (0-10 employees) reply at 0.72%, versus 0.22% for enterprises with 10,000+ employees.", "location": "Page 3 · Finding 4", "citation": "Belkins, B2B cold email response rates, 2026 study (belkins.io/blog/cold-email-response-rates)", "hasNumber": true, "fictional": false },
+    { "id": "c11", "text": "We cut our first email from 140 words to 45 and replies felt warmer within two weeks", "quote": "We cut our first email from 140 words to 45 and moved our case study into the second step.", "location": "Page 4 · Fictional example for demo", "citation": "Fictional example written for the demo", "hasNumber": true, "fictional": true }
+  ],
+  "hasVisuals": false,
+  "guessedAudience": "Founder-sellers at early B2B companies"
+}
