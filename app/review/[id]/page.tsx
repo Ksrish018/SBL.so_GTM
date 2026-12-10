@@ -61,7 +61,7 @@ export default function Review({ params }: { params: Promise<{ id: string }> }) 
       {note && <div className="mt-3 rounded-xl bg-pale text-primary px-4 py-2.5 text-[13.5px] font-medium" role="status">{note}</div>}
 
       <div className="grid xl:grid-cols-[1fr_320px] gap-5 mt-5 items-start">
-        <section className="card overflow-hidden">
+        <section data-tour="approve" className="card overflow-hidden">
           <div className="scroll-x">
             <table className="w-full text-[13.5px] min-w-[860px]">
               <thead className="bg-soft text-left text-muted"><tr>
@@ -109,7 +109,7 @@ export default function Review({ params }: { params: Promise<{ id: string }> }) 
         </aside>
       </div>
 
-      <section className="card p-5 mt-5">
+      <section data-tour="calendar" className="card p-5 mt-5">
         <div className="flex justify-between items-baseline"><h2 className="text-[18px] font-semibold">Publishing calendar</h2><span className="text-[12.5px] text-muted">3 weeks · holidays kept free · B2B posts on working days</span></div>
         <div className="mt-4"><Calendar chapters={chapters} start={c.createdAt.slice(0, 10)} onMove={move} /></div>
       </section>

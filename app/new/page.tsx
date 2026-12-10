@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { api, cacheCampaign } from "@/lib/client";
+import { useTour } from "@/components/Tour";
 import type { Campaign, Goal } from "@/lib/types";
 
 const TABS = [
@@ -20,6 +21,7 @@ const STAGES = ["Reading your content", "Finding angles and claims", "Ranking al
 
 export default function NewContent() {
   const router = useRouter();
+  const tour = useTour();
   const [tab, setTab] = useState<(typeof TABS)[number]["id"]>("paste");
   const [text, setText] = useState("");
   const [file, setFile] = useState<File | null>(null);
@@ -66,13 +68,17 @@ export default function NewContent() {
 
   return (
     <div className="fade-up">
-      <div className="max-w-3xl">
+      <div data-tour="hero" className="max-w-3xl">
         <h1 className="text-[34px] md:text-[44px] font-bold tracking-tight leading-[1.1]">One piece of content. <span className="text-primary">Weeks of stories.</span></h1>
         <p className="mt-3 text-[16px] text-body2 max-w-2xl">Add a report, post or case study. Storyline turns it into a story told in chapters across every channel, with the best hook and call to action for each, and tells you what to do next once results come in.</p>
+        <button onClick={tour.start} className="mt-4 inline-flex items-center gap-2.5 rounded-full border border-primary/30 bg-white pl-1.5 pr-4 py-1.5 text-[14px] font-semibold text-primary shadow-sm hover:bg-pale">
+          <span className="w-7 h-7 rounded-full bg-primary text-white grid place-items-center text-[11px]" aria-hidden>▶</span>
+          Take the 3-minute tour <span className="font-normal text-muted">· how it works and why</span>
+        </button>
       </div>
 
       <div className="grid lg:grid-cols-[1fr_340px] gap-6 mt-8">
-        <section className="card p-5">
+        <section data-tour="sources" className="card p-5">
           <div className="flex flex-wrap gap-1.5 border-b border-line pb-3" role="tablist">
             {TABS.map((t) => (
               <button key={t.id} role="tab" aria-selected={tab === t.id} onClick={() => { setTab(t.id); setFile(null); }}
@@ -139,13 +145,13 @@ export default function NewContent() {
 
           <div className="mt-5 flex flex-wrap items-center gap-3">
             <button className="btn btn-primary" disabled={!canBuild || busy} onClick={() => build(false)}>Build my story plan →</button>
-            <button className="btn btn-ghost" disabled={busy} onClick={() => build(true)}>✦ Try with a sample report</button>
+            <button data-tour="sample" className="btn btn-ghost" disabled={busy} onClick={() => build(true)}>✦ Try with a sample report</button>
           </div>
           <p className="text-[12.5px] text-muted mt-2">Takes about 30 seconds. Nothing is posted without your approval. The sample is a demo digest of real, cited public reports.</p>
           {err && <p className="mt-3 text-[13px] text-red-700 bg-red-50 rounded-lg p-3">{err}</p>}
         </section>
 
-        <aside className="space-y-4">
+        <aside data-tour="context" className="space-y-4">
           <div className="card p-4">
             <div className="flex justify-between items-center"><span className="label">Brand</span>
               <button className="text-[12.5px] text-primary font-medium" onClick={() => setEditBrand(!editBrand)}>{editBrand ? "Done" : "Edit kit"}</button></div>

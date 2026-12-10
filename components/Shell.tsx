@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useLastId } from "@/lib/client";
+import { TourProvider, useTour } from "./Tour";
 
 const STEPS = [
   { n: 1, label: "Add content", path: "new" },
@@ -11,6 +12,19 @@ const STEPS = [
 ];
 
 export default function Shell({ children }: { children: React.ReactNode }) {
+  return <TourProvider><Frame>{children}</Frame></TourProvider>;
+}
+
+function TourButton() {
+  const { start } = useTour();
+  return (
+    <button onClick={start} className="mt-4 w-full flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-[14px] font-semibold text-primary bg-pale hover:bg-[#E0E7FF]">
+      <span className="w-6 h-6 rounded-full bg-primary text-white grid place-items-center text-[10px]" aria-hidden>▶</span>Product tour <span className="ml-auto text-[11.5px] font-medium text-muted">3 min</span>
+    </button>
+  );
+}
+
+function Frame({ children }: { children: React.ReactNode }) {
   const path = usePathname();
   const last = useLastId();
   const seg = path.split("/")[1] || "new";
@@ -31,6 +45,7 @@ export default function Shell({ children }: { children: React.ReactNode }) {
               <span className={`w-1.5 h-1.5 rounded-full ${seg === p ? "bg-primary" : "bg-line2"}`} />{l}
             </Link>
           ))}
+          <TourButton />
           <div className="label px-3 pt-6 pb-2">Workspace</div>
           {["Brand kit", "Connected accounts", "Content library"].map((l) => (
             <div key={l} className="px-3 py-2 text-[14px] text-muted flex justify-between">{l}<span className="text-[11px] text-line2">soon</span></div>

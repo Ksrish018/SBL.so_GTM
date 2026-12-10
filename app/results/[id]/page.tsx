@@ -78,7 +78,7 @@ export default function Results({ params }: { params: Promise<{ id: string }> })
         <SampleChip />
       </header>
 
-      <div className="grid grid-cols-2 lg:grid-cols-5 gap-3 mt-6">
+      <div data-tour="kpis" className="grid grid-cols-2 lg:grid-cols-5 gap-3 mt-6">
         {[["People reached", tot.reach], ["Engagements", tot.eng], ["Clicks to the report", tot.clicks]].map(([l, v]) => (
           <div key={l as string} className="card p-4"><div className="label">{l}</div><div className="text-[28px] font-bold text-heading mt-1">{n(v as number)}</div><div className="mt-1"><SampleChip /></div></div>
         ))}
@@ -92,7 +92,7 @@ export default function Results({ params }: { params: Promise<{ id: string }> })
       </div>
 
       <div className="grid xl:grid-cols-[1.1fr_1fr] gap-5 mt-5">
-        <section className="card p-5">
+        <section data-tour="bars" className="card p-5">
           <div className="flex justify-between items-center"><h2 className="text-[18px] font-semibold">Engagement by chapter</h2><SampleChip /></div>
           <ul className="mt-4 space-y-2.5">
             {rows.map(({ x, ch }) => (
@@ -128,7 +128,7 @@ export default function Results({ params }: { params: Promise<{ id: string }> })
         </section>
       </div>
 
-      <section className="mt-6">
+      <section data-tour="nextmove" className="mt-6">
         <div className="flex flex-wrap justify-between items-center gap-2"><h2 className="text-[18px] font-semibold">Your next move</h2>
           {slack.on && <button className="btn btn-ghost !min-h-[34px] !text-[13px]" onClick={async () => { try { setC(await api<Campaign>("/api/notify", { campaignId: c.id }, c.id), false); setSlack({ ...slack, msg: "Sent to Slack" }); } catch (e) { setSlack({ ...slack, msg: (e as Error).message }); } }}>{slack.msg || (c.slackSentAt ? "✓ Sent to Slack" : "Send top card to Slack")}</button>}</div>
         <div className="grid md:grid-cols-3 gap-4 mt-3">
@@ -147,7 +147,7 @@ export default function Results({ params }: { params: Promise<{ id: string }> })
       </section>
 
       <div className="grid xl:grid-cols-[1.4fr_1fr] gap-5 mt-6">
-        <section className="card p-5 overflow-hidden">
+        <section data-tour="leads" className="card p-5 overflow-hidden">
           <div className="flex justify-between items-center"><h2 className="text-[18px] font-semibold">Where each lead came from</h2><SampleChip /></div>
           <div className="scroll-x mt-3">
             <table className="w-full text-[13px] min-w-[560px]">

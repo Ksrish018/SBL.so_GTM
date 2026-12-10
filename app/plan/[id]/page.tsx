@@ -1,5 +1,5 @@
 "use client";
-import { use, useMemo, useState } from "react";
+import { use, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useCampaign, api } from "@/lib/client";
 import type { Campaign, Chapter, ChannelId } from "@/lib/types";
@@ -21,6 +21,18 @@ export default function StoryPlan({ params }: { params: Promise<{ id: string }> 
   const [showAll, setShowAll] = useState(false);
   const [editing, setEditing] = useState<string | null>(null);
   const [weights, setWeights] = useState(false);
+  // Guided tour can select a chapter (e.g. LinkedIn Ch 3) even before the plan has loaded.
+  const [pending, setPending] = useState<{ channel: string; n: number } | null>(null);
+  useEffect(() => {
+    const on = (e: Event) => setPending((e as CustomEvent).detail);
+    window.addEventListener("tour:select", on);
+    return () => window.removeEventListener("tour:select", on);
+  }, []);
+  useEffect(() => {
+    if (!pending || !c) return;
+    const ch = c.chapters.find((x) => x.channel === pending.channel && x.n === pending.n);
+    if (ch) { setSel(ch.id); setPending(null); }
+  }, [pending, c]);
 
   const lanes = useMemo(() => (c ? c.channelPlans.map((p) => ({ p, chapters: c.chapters.filter((x) => x.channel === p.channel).sort((a, b) => a.n - b.n) })) : []), [c]);
   if (missing) return <Missing />;
@@ -64,7 +76,7 @@ export default function StoryPlan({ params }: { params: Promise<{ id: string }> 
       </header>
 
       {/* A. What we found */}
-      <section className="mt-8">
+      <section data-tour="found" className="mt-8">
         <h2 className="text-[18px] font-semibold">A. What we found</h2>
         <p className="mt-2 text-[15px] max-w-3xl">{c.extract.summary}</p>
         <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-3 mt-4">
@@ -79,7 +91,7 @@ export default function StoryPlan({ params }: { params: Promise<{ id: string }> 
       </section>
 
       {/* B. Where it belongs */}
-      <section className="mt-8">
+      <section data-tour="spread" className="mt-8">
         <div className="flex items-baseline justify-between"><h2 className="text-[18px] font-semibold">B. Where it belongs</h2><span className="text-[13px] text-muted">All 7 channels, ranked for this content · {c.chapters.filter((x) => c.channelPlans.find((p) => p.channel === x.channel)?.enabled).length} chapters</span></div>
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-7 gap-3 mt-4">
           {c.channelPlans.map((p) => (
@@ -102,7 +114,7 @@ export default function StoryPlan({ params }: { params: Promise<{ id: string }> 
 
       {/* C. The story */}
       <div className="grid xl:grid-cols-[1fr_440px] gap-6 mt-8 items-start">
-        <section className="min-w-0">
+        <section data-tour="lanes" className="min-w-0">
           <h2 className="text-[18px] font-semibold">C. The story, chapter by chapter</h2>
           <div className="mt-3 card p-3 flex items-center gap-1 scroll-x text-[12.5px]">
             {ARC.map((a, i) => (
@@ -153,7 +165,7 @@ function SidePanel({ c, ch, onHook, onCta, onEdit, editing }: { c: Campaign; ch:
 
       <div className="mt-4 rounded-xl border border-line p-4 bg-white"><PostPreview ch={ch} brand={c.brand} /></div>
 
-      <div className="mt-5"><div className="label">Pick a hook</div>
+      <div data-tour="hooks" className="mt-5"><div className="label">Pick a hook</div>
         <div className="mt-2 space-y-2">
           {ch.hooks.map((h, i) => (
             <button key={i} onClick={() => onHook(i)} className={`w-full text-left rounded-lg border p-3 ${ch.selectedHook === i ? "border-primary bg-pale/50" : "border-line hover:border-line2"}`}>
@@ -169,7 +181,7 @@ function SidePanel({ c, ch, onHook, onCta, onEdit, editing }: { c: Campaign; ch:
         </div>
       </div>
 
-      <div className="mt-5"><div className="label">Call to action</div>
+      <div data-tour="cta" className="mt-5"><div className="label">Call to action</div>
         <div className="mt-2 space-y-1.5">
           {ch.ctaOptions.map((o, i) => {
             const cand = ch.candidates.find((x) => x.hook === ch.selectedHook && x.cta === i);
@@ -195,7 +207,7 @@ function SidePanel({ c, ch, onHook, onCta, onEdit, editing }: { c: Campaign; ch:
         ))}
       </div>
 
-      <div className="mt-5"><div className="label">Checks</div>
+      <div data-tour="checks" className="mt-5"><div className="label">Checks</div>
         <ul className="mt-2 space-y-1.5">
           {ch.checks.map((k) => (
             <li key={k.id} className="flex gap-2.5 text-[13.5px]">
