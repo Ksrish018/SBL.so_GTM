@@ -33,72 +33,58 @@ const select = (channel: string, n: number) => window.dispatchEvent(new CustomEv
 
 export const STEPS: Step[] = [
   { screen: "Why Storyline", target: "hero", path: () => "/new", secs: 13,
-    title: "One piece of content. Weeks of stories.",
-    what: "Founders write one good report, post it once, on one channel, with the same text everywhere. It's gone in days.",
-    why: "Leads = Ideas × Channels × Audience fit × Action rate. Storyline moves each term: Spread (every channel), Sharpen (the right hook and CTA per channel) and Steer (what to do after results)." },
-  { screen: "1 · Add content", target: "sources", path: () => "/new", secs: 10,
-    title: "Start from whatever you already have",
-    what: "Paste text, upload a PDF or DOCX, drop a blog link (Firecrawl), a YouTube link or a voice note (Gemini transcribes both).",
-    why: "Founders' best ideas live in reports, talks and voice memos, not in neat drafts. Every input ends up as the same clean source text." },
-  { screen: "1 · Add content", target: "context", path: () => "/new", secs: 11,
-    title: "Brand, audience and goal steer everything",
-    what: "Banned phrases and your voice rules become checks. The goal (Leads, Engagement, Awareness) changes the channel weights.",
-    why: "\"Leads\" favours LinkedIn and email; \"Awareness\" lifts X and video. Same content, different plan, for a stated reason." },
+    title: "One idea. Every channel. Weeks of posts.",
+    what: "Founders write good content, post it once on one channel, and it's gone in days. Storyline turns it into a 3-week story across 7 channels.",
+    why: "Leads = Ideas × Channels × Audience fit × Action rate. Storyline improves all four." },
+  { screen: "1 · Add content", target: "sources", path: () => "/new", secs: 12,
+    title: "Start with what you already have",
+    what: "Paste text, or add a PDF, Word file, blog link, YouTube video or voice note. Then pick your goal and your AI model.",
+    why: "Your best ideas live in reports, talks and voice memos. Every format becomes the same clean text." },
   { screen: "1 · Add content", target: "sample", path: () => "/new", secs: 10,
-    title: "The demo uses a real, cited sample",
-    what: "A short digest of three public cold-email reports (Instantly, Belkins, Smartlead). Every number is cited; the one story is labelled fictional.",
-    why: "A demo built on made-up numbers would undercut the product's core promise. Next, the tour builds the plan for you.",
-    enter: async () => {} },
+    title: "We'll use a real sample",
+    what: "A short digest of three public cold-email reports. Every number in it is cited.",
+    why: "A demo with made-up numbers would break our main promise. Next, the tour builds the plan." },
   { screen: "2 · Story plan", target: "found", secs: 12,
     path: (c) => `/plan/${c.id}`, enter: async (c) => (c.id ? undefined : newSampleCampaign()),
-    title: "What we found: angles and traced claims",
-    what: "Gemini pulls 5 angles (surprising, myth, mistake, how-to, story) and claims. Each claim keeps a verbatim quote and its location.",
-    why: "AI runs at two steps only (extract and write). Quotes are checked as exact substrings of the source, so no number can be invented." },
-  { screen: "2 · Story plan", target: "spread", path: (c) => `/plan/${c.id}`, secs: 13,
-    title: "Spread: every channel, ranked for this content",
-    what: "All 7 channels get at least one chapter. A score (audience, content fit, goal, measurability, effort, safety, past results) sets order and cadence.",
-    why: "Mentors asked for all channels. Fit is shown in words (Strong fit, Worth testing, Light touch), not fake-precise percentages. Light touch still gets a chapter plus a tip." },
+    title: "First, find the facts",
+    what: "AI pulls out 5 angles and the key facts. Each fact keeps the exact quote it came from.",
+    why: "AI only reads and writes. If a quote isn't really in your source, the fact is thrown away." },
+  { screen: "2 · Story plan", target: "spread", path: (c) => `/plan/${c.id}`, secs: 14,
+    title: "Spread: every channel gets a post",
+    what: "All 7 channels are ranked for this content: Strong fit, Worth testing or Light touch. A better fit gets more posts.",
+    why: "Mentors asked us to use every channel. We show fit in plain words, not fake percentages." },
   { screen: "2 · Story plan", target: "lanes", path: (c) => `/plan/${c.id}`, secs: 12,
-    title: "A story in chapters, not one post",
-    what: "Each channel is a lane on an arc: Hook → Reveal → Twist → Test → Your turn → Payoff over 3 weeks. Every chapter teases the next.",
-    why: "A series gives many draws per idea and builds anticipation. Diversity rules stop chapters repeating each other." },
-  { screen: "2 · Story plan", target: "hooks", path: (c) => `/plan/${c.id}`, secs: 13, enter: async () => { select("linkedin", 1); },
-    title: "Sharpen: three hooks, scored per channel",
-    what: "Every chapter gets a Data, a Story and a Contrarian hook. Code scores each hook × CTA with that channel's weights (X weighs the hook most, Reddit weighs proof and rules).",
-    why: "\"Content should differ per channel\" is only useful if something decides how. Recommended is the top score; Variant B is kept for a re-test." },
+    title: "A story, not a single post",
+    what: "14 chapters over 3 weeks, from Hook to Payoff. Each chapter teases the next one.",
+    why: "A series gets many chances to land and keeps people coming back." },
+  { screen: "2 · Story plan", target: "hooks", path: (c) => `/plan/${c.id}`, secs: 15, enter: async () => { select("linkedin", 1); },
+    title: "Sharpen: the best opening line wins",
+    what: "Every post gets 3 hooks: Data, Story and Contrarian. Each channel scores them with its own weights. The winner is Recommended; the runner-up is kept as Variant B.",
+    why: "Copy-paste fails because each channel rewards something different. A score decides, not a guess." },
   { screen: "2 · Story plan", target: "cta", path: (c) => `/plan/${c.id}`, secs: 11,
     title: "Platform rules are built in",
-    what: "The greyed CTA put a link in the LinkedIn post body. It fails a rule, so it can never be recommended. Reddit gets no links at all.",
-    why: "LinkedIn shows fewer people posts with links, and Reddit removes self-promotion. Following the rules is part of reach." },
-  { screen: "2 · Story plan", target: "checks", path: (c) => `/plan/${c.id}`, secs: 13, enter: async () => { select("linkedin", 3); },
-    title: "Checks catch what AI gets wrong",
-    what: "This chapter has a \"2%\" that no source supports, so it's flagged Needs review. One click removes the sentence. See scoring shows every factor × weight.",
-    why: "Trust is the product: every number must trace to a quoted claim, and the scoring is open, not a black box." },
-  { screen: "3 · Approve and schedule", target: "approve", path: (c) => `/review/${c.id}`, secs: 12,
-    title: "Nothing goes out without you",
-    what: "Approve all only approves Ready posts; flagged ones need a human. Each chapter gets a tracking link (sbl.so/r/li-2) that logs real clicks.",
-    why: "LinkedIn's terms ban automation, so Storyline never auto-posts. Tracked links turn \"did it work?\" into numbers." },
-  { screen: "3 · Approve and schedule", target: "calendar", path: (c) => `/review/${c.id}`, secs: 10,
-    title: "A calendar that respects reality",
-    what: "Chapters land on each channel's best times, never on 24–25 Dec, max one per channel per day. Drag to move; checks re-run.",
-    why: "Good content posted on Christmas Day is wasted. Next, the tour approves the ready posts and simulates week 1.",
-    enter: async () => {} },
-  { screen: "4 · Results", target: "kpis", path: (c) => `/results/${c.id}`, secs: 11, enter: async (c) => { if (c.id) await approveAndSimulate(c.id); },
-    title: "Results, honestly labelled",
-    what: "Reach, engagements, clicks and leads per chapter. Everything simulated wears a Sample data chip; real clicks from tracking links are counted separately.",
-    why: "Simulated numbers that look real would mislead judges and users. Honesty is a feature." },
-  { screen: "4 · Results", target: "bars", path: (c) => `/results/${c.id}`, secs: 10,
-    title: "See which chapter carried the story",
-    what: "LinkedIn Ch 2 (the Reveal) wins at about 2× its benchmark. Reddit brings readers but no leads. Upcoming chapters show dashed.",
-    why: "The summary is written from the numbers in the data; Gemini may reword it but can't add a number." },
-  { screen: "4 · Results", target: "nextmove", path: (c) => `/results/${c.id}`, secs: 14,
+    what: "The greyed-out option puts a link inside the LinkedIn post. LinkedIn shows those posts to fewer people, so it can never be picked.",
+    why: "Breaking a platform's rules costs reach. We block it before it happens." },
+  { screen: "2 · Story plan", target: "checks", path: (c) => `/plan/${c.id}`, secs: 14, enter: async () => { select("linkedin", 3); },
+    title: "We catch made-up numbers",
+    what: "This post says \"2%\", but no source says that. It's flagged, it can't be bulk-approved, and one click removes it.",
+    why: "Your name is on every post. Every number must trace back to your source." },
+  { screen: "3 · Approve and schedule", target: "approve", path: (c) => `/review/${c.id}`, secs: 13,
+    title: "Nothing posts without you",
+    what: "Approve all only approves posts that passed every check. Each post gets a tracking link that counts real clicks. The calendar skips weekends and holidays.",
+    why: "We never auto-post; LinkedIn's rules ban it. You stay in control. Next, the tour approves and shows week-one results." },
+  { screen: "4 · Results", target: "kpis", path: (c) => `/results/${c.id}`, secs: 14, enter: async (c) => { if (c.id) await approveAndSimulate(c.id); },
+    title: "See what worked",
+    what: "Reach, clicks and leads for every post. LinkedIn's Reveal post wins at 2.1× its benchmark. Reddit brings readers but no leads.",
+    why: "These results are sample data and say so. Real clicks from tracking links are counted separately." },
+  { screen: "4 · Results", target: "nextmove", path: (c) => `/results/${c.id}`, secs: 15,
     title: "Steer: your next move, with the reason",
-    what: "Sequel, New format and Change cards come from advisor rules. Each cites its metric and rule (e.g. \"Ch 2 engagement 2.1× benchmark · A3\"). Add to plan writes the new chapter.",
-    why: "Mentors asked what to do after posting. Results also feed back into scores (the learning loop), so the next plan is smarter." },
-  { screen: "4 · Results", target: "leads", path: (c) => `/results/${c.id}`, secs: 13,
-    title: "Warm readers flow to SBL's outbound",
-    what: "Engagers get a lead score (comment +3, DM keyword +5, click +2, ICP ×1.5). At 8+ you can hand them to SBL, with your approval.",
-    why: "Storyline is the warm-up layer before outbound: one idea, every channel, the right hook and CTA, and a clear next step." },
+    what: "Storyline suggests a Sequel, a New format and a Change. Each shows the number and rule behind it. Add to plan writes the new post for you.",
+    why: "Mentors asked what to do after posting. This answers it, and results make the next plan smarter." },
+  { screen: "4 · Results", target: "leads", path: (c) => `/results/${c.id}`, secs: 14,
+    title: "Warm readers become SBL leads",
+    what: "People who comment, click or ask for the report get a score. The warmest can go to SBL's outbound, with your approval.",
+    why: "One idea becomes weeks of posts, and the best readers become leads." },
 ];
 
 const TourCtx = createContext<{ start: () => void; active: boolean }>({ start: () => {}, active: false });
@@ -142,9 +128,13 @@ export function TourProvider({ children }: { children: React.ReactNode }) {
     })();
   }, [i]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  // Track the target element (pages load async, panels scroll).
+  // Track the target element (pages load async, panels scroll). Runs on animation frames AND a 150 ms timer,
+  // because some browsers throttle animation frames (screen share, embedded panes) and the spotlight went stale.
+  const found = useRef(false);
+  const stepStart = useRef(0);
   useEffect(() => {
     if (!step) return;
+    found.current = false; stepStart.current = performance.now();
     let raf = 0; let last = ""; let lastScroll = 0; const t0 = performance.now();
     const tick = () => {
       const el = document.querySelector(`[data-tour="${step.target}"]`) as HTMLElement | null;
@@ -152,21 +142,34 @@ export function TourProvider({ children }: { children: React.ReactNode }) {
         // Keep re-centring for the first 1.5 s: content may still be loading or changing height (e.g. a chapter switch).
         const now = performance.now(), b0 = el.getBoundingClientRect();
         const off = b0.top < 70 || b0.bottom > window.innerHeight - 20;
-        if (now - t0 < 1500 && off && now - lastScroll > 250) { el.scrollIntoView({ block: b0.height > window.innerHeight * 0.7 ? "start" : "center", behavior: "smooth" }); lastScroll = now; }
+        // First scroll is smooth; any correction is an instant jump. Repeated smooth scrolls cancel each other, and on a slow
+        // or throttled browser the page then never moves at all.
+        if (now - t0 < 3000 && off && now - lastScroll > 400) { el.scrollIntoView({ block: b0.height > window.innerHeight * 0.7 ? "start" : "center", behavior: lastScroll ? "auto" : "smooth" }); lastScroll = now; }
         const r = el.getBoundingClientRect();
         const key = [r.x, r.y, r.width, r.height].map(Math.round).join();
         if (key !== last) { last = key; setRect(r); }
+        found.current = true;
       }
-      raf = requestAnimationFrame(tick);
     };
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
+    const loop = () => { tick(); raf = requestAnimationFrame(loop); };
+    raf = requestAnimationFrame(loop);
+    const iv = setInterval(tick, 150);
+    return () => { cancelAnimationFrame(raf); clearInterval(iv); };
   }, [step, pathname]);
 
-  // Auto-play timer.
+  // Auto-play timer: real clock time, not tick counting (browsers slow timers down on busy machines and screen shares,
+  // which made steps drag). Counting starts once the highlighted part is on screen, or after 2.5 s at most so a step
+  // can never stall. Each tick is capped so a frozen tab can't skip a step.
   useEffect(() => {
     if (!active || !auto || busy) return;
-    const t = setInterval(() => setElapsed((e) => e + 0.1), 100);
+    let last = performance.now();
+    const t = setInterval(() => {
+      const now = performance.now();
+      const waiting = !found.current && now - stepStart.current < 2500;
+      const dt = waiting ? 0 : Math.min((now - last) / 1000, 1.5);
+      last = now;
+      if (dt) setElapsed((e) => e + dt);
+    }, 100);
     return () => clearInterval(t);
   }, [active, auto, busy, i]);
   useEffect(() => { if (auto && step && elapsed >= (step.secs ?? 11)) { if (i < STEPS.length - 1) setI(i + 1); else setAuto(false); } }, [elapsed]); // eslint-disable-line react-hooks/exhaustive-deps
