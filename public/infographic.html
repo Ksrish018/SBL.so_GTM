@@ -116,6 +116,20 @@
   .flowline{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px}
   .flowline .pill{background:#fff;border:1px solid #C7D2FE;color:var(--ink)}
   footer{margin-top:28px;font-size:12.5px;color:var(--muted);text-align:center}
+
+  /* Channel weights */
+  .wpanel{padding:20px;margin-top:14px}
+  .wdefs{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:12px;font-size:12.5px;color:var(--muted)}
+  .wdefs b{color:var(--ink);margin-right:4px}
+  .wscroll{overflow-x:auto;margin-top:14px}
+  .wtable{width:100%;border-collapse:separate;border-spacing:4px;min-width:720px;font-size:13.5px}
+  .wtable th{font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:700;text-align:center;padding:4px}
+  .wtable th[scope=row]{text-align:left;text-transform:none;letter-spacing:0;font-size:13.5px;color:var(--ink);font-weight:600;white-space:nowrap;padding-right:10px}
+  .wtable thead th:first-child{text-align:left}
+  .wcell{text-align:center;font-weight:600;border-radius:7px;padding:8px 4px;min-width:58px}
+  .wtop{box-shadow:inset 0 0 0 2px #1E293B}
+  .wtable .wwhy{text-align:left;font-size:12.5px;color:var(--body);font-weight:400;text-transform:none;letter-spacing:0;padding-left:8px;min-width:220px}
+  .wtable thead .wwhy{font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:700}
 </style>
 </head>
 <body>
@@ -233,6 +247,33 @@
         <p style="font-size:12.5px;color:var(--muted);margin-top:10px">Results feed back into scores, so the next plan is smarter. Results shown are labelled sample data.</p>
       </div>
     </div>
+      <div class="card wpanel">
+      <div class="wp-head">
+        <div><span class="pill" style="background:var(--pale);color:var(--blue)">Sharpen</span>
+          <h3 style="margin-top:10px;font-size:18px">Each channel judges a post differently</h3>
+          <p style="font-size:14px;margin-top:6px;max-width:760px">Every hook-and-ask pair is rated 1 to 5 on six things. Each channel then weights those ratings its own way (every row adds up to 100%). The highest total becomes the <b>Recommended</b> post; the best different hook is kept as <b>Variant B</b>.</p>
+        </div>
+      </div>
+      <div class="wdefs">
+        <span><b>Hook</b> the opening line</span><span><b>Format</b> fits the channel’s shape and length</span><span><b>Ask</b> the call to action fits the channel and goal</span><span><b>Proof</b> facts traced to the source</span><span><b>Rules</b> safe on that platform</span><span><b>Past</b> how it did here before</span>
+      </div>
+      <div class="wscroll">
+        <table class="wtable">
+          <thead><tr><th scope="col">Channel</th><th scope="col">Hook</th><th scope="col">Format</th><th scope="col">Ask</th><th scope="col">Proof</th><th scope="col">Rules</th><th scope="col">Past</th><th scope="col" class="wwhy">Why it’s weighted this way</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">LinkedIn</th><td class="wcell wtop" style="background:rgba(54,87,213,0.78);color:#fff">30%</td><td class="wcell" style="background:rgba(54,87,213,0.55);color:#1E293B">20%</td><td class="wcell" style="background:rgba(54,87,213,0.55);color:#1E293B">20%</td><td class="wcell" style="background:rgba(54,87,213,0.31);color:#1E293B">10%</td><td class="wcell" style="background:rgba(54,87,213,0.31);color:#1E293B">10%</td><td class="wcell" style="background:rgba(54,87,213,0.31);color:#1E293B">10%</td><td class="wwhy">A strong first line wins the “see more” click.</td></tr>
+            <tr><th scope="row">X</th><td class="wcell wtop" style="background:rgba(54,87,213,0.90);color:#fff">35%</td><td class="wcell" style="background:rgba(54,87,213,0.43);color:#1E293B">15%</td><td class="wcell" style="background:rgba(54,87,213,0.43);color:#1E293B">15%</td><td class="wcell" style="background:rgba(54,87,213,0.43);color:#1E293B">15%</td><td class="wcell" style="background:rgba(54,87,213,0.31);color:#1E293B">10%</td><td class="wcell" style="background:rgba(54,87,213,0.31);color:#1E293B">10%</td><td class="wwhy">The first post decides if anyone reads the thread.</td></tr>
+            <tr><th scope="row">Email newsletter</th><td class="wcell" style="background:rgba(54,87,213,0.67);color:#fff">25%</td><td class="wcell" style="background:rgba(54,87,213,0.31);color:#1E293B">10%</td><td class="wcell wtop" style="background:rgba(54,87,213,0.78);color:#fff">30%</td><td class="wcell" style="background:rgba(54,87,213,0.43);color:#1E293B">15%</td><td class="wcell" style="background:rgba(54,87,213,0.31);color:#1E293B">10%</td><td class="wcell" style="background:rgba(54,87,213,0.31);color:#1E293B">10%</td><td class="wwhy">Email lives on the click, so the ask matters most.</td></tr>
+            <tr><th scope="row">Instagram</th><td class="wcell wtop" style="background:rgba(54,87,213,0.78);color:#fff">30%</td><td class="wcell wtop" style="background:rgba(54,87,213,0.78);color:#fff">30%</td><td class="wcell" style="background:rgba(54,87,213,0.43);color:#1E293B">15%</td><td class="wcell" style="background:rgba(54,87,213,0.20);color:#1E293B">5%</td><td class="wcell" style="background:rgba(54,87,213,0.31);color:#1E293B">10%</td><td class="wcell" style="background:rgba(54,87,213,0.31);color:#1E293B">10%</td><td class="wwhy">It’s visual: the opening slide and the carousel shape carry it.</td></tr>
+            <tr><th scope="row">Short video</th><td class="wcell wtop" style="background:rgba(54,87,213,0.90);color:#fff">35%</td><td class="wcell" style="background:rgba(54,87,213,0.67);color:#fff">25%</td><td class="wcell" style="background:rgba(54,87,213,0.43);color:#1E293B">15%</td><td class="wcell" style="background:rgba(54,87,213,0.20);color:#1E293B">5%</td><td class="wcell" style="background:rgba(54,87,213,0.31);color:#1E293B">10%</td><td class="wcell" style="background:rgba(54,87,213,0.31);color:#1E293B">10%</td><td class="wwhy">The first 3 seconds decide if people keep watching.</td></tr>
+            <tr><th scope="row">Reddit</th><td class="wcell" style="background:rgba(54,87,213,0.55);color:#1E293B">20%</td><td class="wcell" style="background:rgba(54,87,213,0.43);color:#1E293B">15%</td><td class="wcell" style="background:rgba(54,87,213,0.20);color:#1E293B">5%</td><td class="wcell wtop" style="background:rgba(54,87,213,0.67);color:#fff">25%</td><td class="wcell wtop" style="background:rgba(54,87,213,0.67);color:#fff">25%</td><td class="wcell" style="background:rgba(54,87,213,0.31);color:#1E293B">10%</td><td class="wwhy">Communities punish promotion; proof and rules lead.</td></tr>
+            <tr><th scope="row">Slack / WhatsApp groups</th><td class="wcell" style="background:rgba(54,87,213,0.43);color:#1E293B">15%</td><td class="wcell" style="background:rgba(54,87,213,0.31);color:#1E293B">10%</td><td class="wcell" style="background:rgba(54,87,213,0.55);color:#1E293B">20%</td><td class="wcell" style="background:rgba(54,87,213,0.55);color:#1E293B">20%</td><td class="wcell wtop" style="background:rgba(54,87,213,0.67);color:#fff">25%</td><td class="wcell" style="background:rgba(54,87,213,0.31);color:#1E293B">10%</td><td class="wwhy">A trusted space: be useful, follow the group’s norms.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size:12.5px;color:var(--muted);margin-top:12px">Darker = matters more; outlined cells are each channel’s top factor (two when tied). These are starting values: “See scoring” shows them on every post, a settings panel lets you edit them, and real results update “Past” over time.</p>
+    </div>
+
   </section>
 
   <!-- 5 TRUST -->
