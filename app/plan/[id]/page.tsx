@@ -194,7 +194,8 @@ function SidePanel({ c, ch, onHook, onCta, onEdit, editing }: { c: Campaign; ch:
           {ch.checks.map((k) => (
             <li key={k.id} className="flex gap-2.5 text-[13.5px]">
               <span className={`w-5 h-5 shrink-0 rounded-full grid place-items-center text-[11px] font-bold ${k.pass ? "bg-ok-bg text-ok" : "bg-warn-bg text-warn"}`}>{k.pass ? "✓" : "!"}</span>
-              <span><b className="text-heading">{k.label}</b> <span className="text-body2">· {k.detail}</span></span>
+              <span><b className="text-heading">{k.label}</b> <span className="text-body2">· {k.detail}</span>
+                {k.id === "claims" && !k.pass && <button className="block mt-1 text-[12.5px] font-semibold text-primary hover:underline" disabled={!!editing} onClick={() => onEdit("remove_unsourced")}>{editing === "remove_unsourced" ? "Removing…" : "Remove the unsourced sentence"}</button>}</span>
             </li>
           ))}
         </ul>

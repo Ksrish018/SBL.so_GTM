@@ -16,10 +16,11 @@ export function numbersIn(text: string): string[] {
 }
 
 export function numberTraced(num: string, claims: Claim[]): boolean {
+  // Whole-number match: "2%" must not be "traced" by "0.22%" or "2025".
   const bare = num.replace("%", "");
   return claims.some((c) => {
     const hay = (c.quote + " " + c.text).replace(/,/g, "");
-    return hay.includes(bare);
+    return [...hay.matchAll(/\d+(\.\d+)?/g)].some((m) => m[0] === bare);
   });
 }
 

@@ -38,8 +38,18 @@ describe("engine", () => {
     for (const cl of extract.claims) expect(source.includes(cl.quote), cl.id).toBe(true);
   });
 
-  it("E2 no invented numbers in chapter bodies", () => {
-    for (const ch of c.chapters) for (const n of numbersIn(ch.hooks[ch.selectedHook].text + "\n" + ch.body)) expect(numberTraced(n, extract.claims), `${ch.channel}#${ch.n}: ${n}`).toBe(true);
+  it("E2 no invented numbers reach Ready: any untraced number is flagged", () => {
+    let flagged = 0;
+    for (const ch of c.chapters) {
+      const untraced = numbersIn(ch.hooks[ch.selectedHook].text + "\n" + ch.body).filter((n) => !numberTraced(n, extract.claims));
+      if (untraced.length) {
+        flagged++;
+        expect(ch.status, `${ch.channel}#${ch.n}: ${untraced}`).toBe("needs_review");
+        expect(ch.checks.find((k) => k.id === "claims")!.pass).toBe(false);
+      }
+    }
+    // The sample fixture seeds exactly one unsourced number (LinkedIn Ch 3) for the demo's "fix a flagged claim" step.
+    expect(flagged).toBe(1);
   });
 
   it("E7 channel limits pass on the sample plan", () => {

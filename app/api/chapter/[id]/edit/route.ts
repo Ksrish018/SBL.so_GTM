@@ -5,7 +5,7 @@ import { finalize } from "@/lib/engine/plan";
 import { callJSON, MODEL_WRITE } from "@/lib/ai/gemini";
 import { SYSTEM_GUARD } from "@/lib/ai/prompts";
 import { CHANNELS } from "@/lib/engine/channels";
-import { sentences } from "@/lib/engine/text";
+import { numbersIn, numberTraced, sentences } from "@/lib/engine/text";
 
 const EDITS: Record<string, string> = {
   shorter: "Make the body about 40% shorter. Keep the strongest facts.",
@@ -32,6 +32,10 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
   if (!ch) return NextResponse.json({ error: "chapter not found" }, { status: 404 });
   let next = { ...ch };
   if (type === "select_hook") next.selectedHook = hookIndex;
+  else if (type === "remove_unsourced") {
+    // Code-only fix: drop every paragraph sentence that carries a number not found in a claim.
+    next.body = ch.body.split(/\n\s*\n/).map((p) => sentences(p).filter((s) => numbersIn(s).every((n) => numberTraced(n, c.extract.claims))).join(" ")).filter(Boolean).join("\n\n");
+  }
   else {
     const used = c.extract.claims.filter((x) => ch.claimIdsUsed.includes(x.id));
     const r = await callJSON({ model: MODEL_WRITE(), system: SYSTEM_GUARD, schema: Out, label: `quick_edit:${type}`,
