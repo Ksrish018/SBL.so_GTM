@@ -12,6 +12,6 @@ export async function POST(req: Request) {
     if (ch.status === "ready" || (override && chapterIds.length === 1 && ch.status === "needs_review")) { ch.status = "approved"; ch.approvedAt = new Date().toISOString(); }
     else if (ch.status !== "approved") rejected.push(ch.id);
   }
-  saveCampaign(c);
+  await saveCampaign(c);
   return NextResponse.json({ campaign: c, rejected });
 }

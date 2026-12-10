@@ -51,6 +51,6 @@ export async function POST(req: Request) {
   const brand = body.brand ? JSON.parse(body.brand) : undefined;
   const c = newCampaign({ text, kind, label, pages, filename, goal, audience: body.audience || ex.guessedAudience, brand, voice, storyLines: body.storyLines });
   c.extract = ex; c.aiMode = mode;
-  saveCampaign(c);
+  await saveCampaign(c);
   return NextResponse.json(c);
 }

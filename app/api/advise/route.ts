@@ -19,6 +19,6 @@ export async function POST(req: Request) {
   c.engagers = simulateEngagers(c, c.metrics).map((e) => ({ ...e, status: c.engagers?.find((x) => x.id === e.id)?.status ?? e.status }));
   c.comments = simulateComments(c, c.metrics);
   await wordResults(c);
-  saveCampaign(c);
+  await saveCampaign(c);
   return NextResponse.json(c);
 }

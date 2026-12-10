@@ -10,6 +10,6 @@ export async function POST(req: Request) {
   if (!hasSlack()) return NextResponse.json({ error: "Slack isn't connected. Add SLACK_WEBHOOK_URL." }, { status: 400 });
   const ok = await notifyNextMove(c, new URL(req.url).origin);
   if (!ok) return NextResponse.json({ error: "Slack didn't accept the message." }, { status: 502 });
-  c.slackSentAt = new Date().toISOString(); saveCampaign(c);
+  c.slackSentAt = new Date().toISOString(); await saveCampaign(c);
   return NextResponse.json(c);
 }

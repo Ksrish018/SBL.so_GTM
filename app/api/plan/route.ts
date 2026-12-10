@@ -11,7 +11,7 @@ export async function POST(req: Request) {
   if (!c) return NextResponse.json({ error: "Campaign not found" }, { status: 404 });
   const t = Date.now();
   await buildPlan(c, { forceLive, saveFixture });
-  saveCampaign(c);
+  await saveCampaign(c);
   console.log(`[plan] ${c.chapters.length} chapters in ${Date.now() - t} ms (${c.aiMode})`);
   return NextResponse.json(c);
 }

@@ -9,6 +9,6 @@ export async function GET(_: Request, { params }: { params: Promise<{ id: string
 export async function PUT(req: Request) {
   const c = await req.json();
   if (!c?.id) return NextResponse.json({ error: "bad campaign" }, { status: 400 });
-  saveCampaign(c);
+  await saveCampaign(c);
   return NextResponse.json(c);
 }

@@ -46,6 +46,6 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
   }
   next = finalize({ ...next, status: next.status === "approved" ? "ready" : next.status }, c, true);
   c.chapters = c.chapters.map((x) => (x.id === id ? next : x));
-  saveCampaign(c);
+  await saveCampaign(c);
   return NextResponse.json(c);
 }

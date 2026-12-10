@@ -45,6 +45,6 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
   if (prevLast && !prevLast.teases) prevLast.teases = `Next: ${ch.title}`;
   c.chapters.push(ch);
   rec.status = "added";
-  saveCampaign(c);
+  await saveCampaign(c);
   return NextResponse.json(c);
 }

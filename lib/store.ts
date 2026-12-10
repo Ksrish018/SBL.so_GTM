@@ -33,10 +33,11 @@ function registerLinks(c: Campaign) {
   return rows;
 }
 
-export function saveCampaign(c: Campaign) {
+/** Saves to memory, then awaits the Supabase write so serverless functions don't freeze mid-write. */
+export async function saveCampaign(c: Campaign) {
   db.set(c.id, c);
   const rows = registerLinks(c);
-  void dbSave(c).then(() => dbSaveLinks(rows)).catch(() => {});
+  await dbSave(c).then(() => dbSaveLinks(rows)).catch(() => {});
   return c;
 }
 
@@ -49,7 +50,7 @@ export async function resolveLink(code: string): Promise<Link | null> {
 
 export async function logClick(campaignId: string, chapterId: string) {
   const c = await loadCampaign(campaignId);
-  if (c) { c.realClicks[chapterId] = (c.realClicks[chapterId] ?? 0) + 1; saveCampaign(c); }
+  if (c) { c.realClicks[chapterId] = (c.realClicks[chapterId] ?? 0) + 1; await saveCampaign(c); }
   await dbClick(campaignId, chapterId);
 }
 

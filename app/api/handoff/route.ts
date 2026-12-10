@@ -7,6 +7,6 @@ export async function POST(req: Request) {
   const c = (await loadCampaign(campaignId));
   if (!c) return NextResponse.json({ error: "not found" }, { status: 404 });
   c.engagers = (c.engagers ?? []).map((e) => (engagerIds.includes(e.id) ? { ...e, status: "queued_sim" as const } : e));
-  saveCampaign(c);
+  await saveCampaign(c);
   return NextResponse.json({ status: "queued_sim", campaign: c });
 }
